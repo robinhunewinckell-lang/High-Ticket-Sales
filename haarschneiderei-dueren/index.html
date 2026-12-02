@@ -132,21 +132,6 @@
   .cut svg{position:absolute;top:4px;left:calc(var(--x)*100%);width:66px;height:48px;margin-left:-56px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
   .cut .a{transform:rotate(var(--o,14deg));transform-origin:34px 24px} .cut .b{transform:rotate(calc(var(--o,14deg)*-1));transform-origin:34px 24px}
 
-  /* Schnitt-Planer */
-  .plan{background:var(--white)}
-  .plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center;margin-top:40px}
-  .mirror{position:relative;background:linear-gradient(160deg,#dfe6e3,#b9c6c1);border:12px solid #6d5a36;outline:3px solid #a98d53;outline-offset:-8px;box-shadow:0 24px 40px -26px rgba(0,0,0,.7);max-width:460px;width:100%;justify-self:center}
-  .mirror canvas{display:block;width:100%;height:auto}
-  .ctrl{display:grid;gap:24px}
-  .sl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
-  .sl label{font-family:var(--display);font-weight:700;font-size:1.12rem} .sl output{font:700 1.3rem var(--display);font-variant-numeric:tabular-nums}
-  .sl input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--green);cursor:pointer}
-  .opts.cols label span{width:46px;height:46px;border-radius:50%;padding:0;background:var(--c);border:3px solid var(--white);box-shadow:0 0 0 1.5px #a8b1ac}
-  .opts.cols input:checked+span{background:var(--c);border-color:var(--white);box-shadow:0 0 0 3.5px var(--green)}
-  .wish{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#dcebe2;padding:12px 16px}
-  .wish img{width:62px;height:70px;flex:none} .wish>span{flex:1;min-width:0}
-  .wish button{background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
-
   .tape .busy{position:absolute;bottom:0;height:24px;background:repeating-linear-gradient(-45deg,rgba(28,33,35,.62) 0 3px,transparent 3px 7px);left:calc(var(--th)/2 + (100% - var(--th))*var(--p));width:calc((100% - var(--th))*var(--w));transform:translateX(-50%)}
   .hint{color:var(--muted);font-size:.93rem;margin-top:8px}
   .state{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;background:#fbf0c5;font-weight:650}
@@ -224,8 +209,6 @@
   /* Stimmen: grüne Kacheln wie an der Fassade */
   .voices{color:#fff;background-color:var(--green);background-image:linear-gradient(90deg,var(--green-deep) 2px,transparent 2px),linear-gradient(var(--green-deep) 2px,transparent 2px);background-size:34px 62px}
   .voices .wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(32px,6vw,80px);align-items:end}
-  .voices blockquote{font:700 clamp(1.9rem,4.4vw,3.2rem)/1.14 var(--display);text-wrap:balance}
-  .voices cite{display:block;font:normal 1rem var(--body);margin-top:20px;color:#d5e4db}
   .score{background:var(--green-deep);padding:28px}
   .score strong{font:700 4.2rem/1 var(--display);display:block}
   .score .bar{height:10px;background:#426c59;margin:18px 0 10px}
@@ -274,39 +257,6 @@
 
   h2{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;letter-spacing:-.025em}
 
-  /* Holzwand mit Silberspiegel, wie im Salon */
-  .plan{color:#fff;background-color:#74401b;background-image:
-      radial-gradient(ellipse 60% 60% at 27% 48%,rgba(255,205,130,.34),transparent 70%),
-      linear-gradient(rgba(20,8,0,.42),transparent 22%,transparent 70%,rgba(20,8,0,.6)),
-      repeating-linear-gradient(90deg,rgba(25,9,0,.75) 0 3px,rgba(255,200,140,.16) 3px 5px,transparent 5px 126px,rgba(0,0,0,.14) 126px 252px),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='504' height='900'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.085 .0035' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .01 1.9 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='504' height='900' filter='url(%23w)'/%3E%3C/svg%3E")}
-  .plan .lead{color:#fbe9d3}
-  .plan h2{text-shadow:0 3px 18px rgba(30,10,0,.55)}
-  .cut{z-index:1}
-  .mirror{max-width:540px;border:0;outline:0;padding:26px;background:
-      repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 3px,transparent 3px 9px),repeating-linear-gradient(-45deg,rgba(0,0,0,.2) 0 3px,transparent 3px 9px),
-      linear-gradient(135deg,#f2f1ea,#8d8b80 22%,#d9d7cc 40%,#77756a 62%,#e9e7dd 82%,#8a887c);
-    box-shadow:0 0 0 3px #55534a,inset 0 0 0 4px #5d5b51,inset 0 0 0 7px #f0eee4,0 34px 60px -14px rgba(20,6,0,.85),0 0 90px rgba(255,214,150,.28)}
-  .mirror canvas{background:radial-gradient(ellipse at 50% 36%,#f2f6f4,#b2c1bb);box-shadow:inset 0 0 40px rgba(0,0,0,.3)}
-  .plan #ctrl{background:rgba(24,14,8,.84);padding:clamp(20px,3vw,36px);border-radius:4px}
-  .plan .opts span{border-color:#a98d72} .plan .opts label:hover span{border-color:#fff} .plan .opts input:checked+span{background:var(--tape);border-color:var(--tape);color:var(--ink)}
-  .plan .opts.cols span{border-color:#241610;box-shadow:0 0 0 1.5px #a98d72} .plan .opts.cols input:checked+span{background:var(--c);border-color:#241610;box-shadow:0 0 0 4px var(--tape)}
-  .plan .sl input{accent-color:var(--tape)}
-
-  .mirbox{justify-self:center;width:100%;max-width:540px}
-  .glass{position:relative;aspect-ratio:.88;background:radial-gradient(ellipse at 50% 34%,#eef2ef,#a9b8b1);box-shadow:inset 0 0 40px rgba(0,0,0,.3);overflow:hidden}
-  .mirror .glass canvas{position:absolute;inset:0;width:100%;height:100%;background:none;box-shadow:none;touch-action:pan-y;cursor:grab} .mirror .glass canvas:active{cursor:grabbing}
-  .turns{display:flex;gap:8px;justify-content:center;margin-top:18px}
-  .turns button{min-height:46px;padding:8px 20px;border:1.5px solid #c9ab8c;border-radius:4px;background:rgba(24,14,8,.84);cursor:pointer} .turns button:hover{border-color:#fff}
-  .credit{display:block;text-align:center;margin-top:10px;color:#f3dcc1;font-size:.8rem}
-
-  .glass{background:#25282a!important}
-  .wait{position:absolute;inset:auto 0 46%;text-align:center;color:#dfe3e1;padding:0 24px}
-  .fadehint{margin-top:10px;color:#e6cfb5;font-size:.93rem}
-  .opts button{padding:10px 15px;border:1.5px solid #a98d72;border-radius:4px;background:none;cursor:pointer;line-height:1.3} .opts button:hover{border-color:#fff}
-
-  @media (max-width:860px){.mirbox{display:contents}.mirror{position:sticky;top:72px;z-index:3;max-width:none;padding:12px}.mirror .glass{aspect-ratio:1.12}.turns{margin-top:0}.credit{margin-top:-8px}.plan-grid{gap:18px}.wish{flex-wrap:wrap}.wish button{flex-basis:100%;text-align:left;min-height:32px}}
-
   /* Schneidematte: darauf liegen Maßzettel und Preisschild */
   #termin{position:relative;color:#fff;background-color:#1b5a47;background-image:linear-gradient(rgba(255,255,255,.2) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.2) 1.5px,transparent 1.5px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:0 40px}
   #termin .lead{color:#e1efe8}
@@ -322,9 +272,8 @@
   @keyframes stamp{from{transform:scale(2.6);opacity:0}}
   @media (prefers-reduced-motion:reduce){.state.ok{animation:none}}
 
-  .voices cite{letter-spacing:normal}
   @media (min-width:861px) and (max-height:780px){.front{grid-template-rows:minmax(0,1fr) auto 37%}.facade{padding-block:12px 14px}.canopy .wrap{padding-block:12px}.canopy h1{font-size:1.7rem}.pole{margin-top:16px}}
-  @media (max-width:860px){.leaf span{display:none}.facade{padding-block:62px 14px}.fac-top{top:8px}.shop{grid-template-columns:52px minmax(0,1fr) 52px}.shop .pane{display:none}.canopy .wrap{padding-block:16px;gap:14px}.scene{height:230vh}.mirror{padding:16px}.tagbox{rotate:none}}
+  @media (max-width:860px){.leaf span{display:none}.facade{padding-block:62px 14px}.fac-top{top:8px}.shop{grid-template-columns:52px minmax(0,1fr) 52px}.shop .pane{display:none}.canopy .wrap{padding-block:16px;gap:14px}.scene{height:230vh}.tagbox{rotate:none}}
   .craft{padding-block:0}
   @media (min-width:861px){
     .craft .wrap{max-width:none;padding:0;grid-template-columns:1.1fr 1fr;gap:0}
@@ -332,8 +281,8 @@
     .craft .wrap>div{padding:72px max(var(--gut),calc(50vw - 590px)) 72px clamp(32px,5vw,80px)}
   }
   @media (max-width:860px){.craft .wrap{padding:0;gap:0}.craft .wrap>div{padding:44px var(--gut) 64px}}
+  .voices h2{font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:1.04}
   .craft h2,.find h2{font-size:clamp(2.3rem,5vw,4.2rem)}
-  .voices blockquote{font-size:clamp(2.2rem,6vw,4.9rem);line-height:1.02;letter-spacing:-.02em}
 
   footer{background:var(--iron);color:#c3cacd;padding-block:40px;font-size:.93rem}
   footer .wrap{display:flex;justify-content:space-between;gap:18px 40px;flex-wrap:wrap}
@@ -350,12 +299,9 @@
     .fac-top{top:8px}
     .canopy .wrap{padding-block:16px;gap:14px}
     .scene{height:230vh}
-    .mirror{padding:16px}
     .tagbox{rotate:none}
     .facade::before{width:66%}
     .mz-grid,.craft .wrap,.voices .wrap,.find{grid-template-columns:1fr}
-    .plan-grid{grid-template-columns:1fr}
-    .mirror{max-width:400px}
     .view{height:440px}
     .actions{width:100%} .actions .btn{flex:1;padding-inline:12px}
     .craft figure{aspect-ratio:1}
@@ -366,8 +312,6 @@
   }
   @media (max-width:480px){.two{grid-template-columns:1fr}.tape .tick em{font-size:.82rem}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pole b::before,.night .glow{animation:none}*{transition:none!important}}
-  /* iPad hochkant: Spiegel links, Regler rechts, nichts liegt übereinander */
-  @media (min-width:620px) and (max-width:860px){.plan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}.mirbox{display:block;position:sticky;top:84px;max-width:none}.mirror{position:relative;top:auto;max-width:none}.mirror .glass{aspect-ratio:.88}.turns{margin-top:16px}.credit{margin-top:10px}.plan #ctrl{padding:22px}}
 </style>
 </head>
 <body>
@@ -376,7 +320,7 @@
   <div class="wrap">
     <a class="brand" href="#start">HAARSCHNEIDEREI</a>
     <nav aria-label="Hauptmenü">
-      <a href="#planer">Schnitt-Planer</a><a href="#termin">Termin</a><a href="#preise">Preise</a><a href="#rundgang">Rundgang</a><a href="#anfahrt">Anfahrt</a>
+      <a href="#termin">Termin</a><a href="#preise">Preise</a><a href="#rundgang">Rundgang</a><a href="#anfahrt">Anfahrt</a>
     </nav>
     <a class="tel" href="tel:+4924215516557">02421 5516557</a>
   </div>
@@ -438,30 +382,6 @@
 
   <div class="cut" aria-hidden="true"><svg viewBox="0 0 66 48"><g class="a"><circle cx="11" cy="37" r="8"/><path d="M17 32 62 13"/></g><g class="b"><circle cx="11" cy="11" r="8"/><path d="M17 16 62 35"/></g></svg></div>
 
-  <section class="plan dark" id="planer">
-    <div class="wrap">
-      <h2>Zeig uns, wie kurz kurz ist.</h2>
-      <p class="lead">„Nur die Spitzen“ heißt für jeden etwas anderes. Stell oben, Seiten und Bart genau so ein, wie du sie haben willst. Gefällt dir das Ergebnis im Spiegel, kommt der Schnitt mit auf deinen Maßzettel.</p>
-      <div class="plan-grid">
-        <div class="mirbox">
-          <div class="mirror"><div class="glass" id="glass"><canvas id="head3d" role="img" aria-label="Vorschau deines Schnitts, zum Drehen ziehen"></canvas><p class="wait" id="wait">Der Spiegel wird vorbereitet …</p></div></div>
-          <div class="turns" id="turns"><button type="button" data-a="0">Vorn</button><button type="button" data-a="1.45">Seite</button><button type="button" data-a="3.14159">Hinten</button></div>
-          <small class="credit">3D-Kopf: „Infinite“ von <a href="https://www.ir-ltd.net/" target="_blank" rel="noopener">Lee Perry-Smith</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, Haare ergänzt</small>
-        </div>
-        <div class="ctrl" id="ctrl">
-          <div><span class="lab" id="preL">Schnell starten</span><div class="opts" id="presets" role="group" aria-labelledby="preL"></div></div>
-          <div class="sl"><label for="oben">Oben</label><output id="obenO" for="oben"></output><input type="range" id="oben" min="0" max="18" step="0.5" value="10"></div>
-          <div class="sl"><label for="seiten">Seiten</label><output id="seitenO" for="seiten"></output><input type="range" id="seiten" min="0" max="60" step="1" value="0"></div>
-          <div class="sl"><label for="bart">Bart</label><output id="bartO" for="bart"></output><input type="range" id="bart" min="0" max="40" step="1" value="5"></div>
-          <fieldset><legend>Richtung</legend><div class="opts"><label><input type="radio" name="stil" id="stil0" value="zur Seite" checked><span>Zur Seite</span></label><label><input type="radio" name="stil" id="stil1" value="nach oben"><span>Nach oben</span></label><label><input type="radio" name="stil" id="stil2" value="nach vorn"><span>Nach vorn</span></label></div></fieldset>
-          <fieldset><legend>Fade</legend><div class="opts"><label><input type="radio" name="fade" id="fade0" value="ohne Fade"><span>Ohne</span></label><label><input type="radio" name="fade" id="fade1" value="Low Fade"><span>Low Fade</span></label><label><input type="radio" name="fade" id="fade2" value="Mid Fade" checked><span>Mid Fade</span></label><label><input type="radio" name="fade" id="fade3" value="High Fade"><span>High Fade</span></label></div><p class="fadehint" id="fadeH"></p></fieldset>
-          <fieldset><legend>Haarfarbe</legend><div class="opts cols"><label><input type="radio" name="farbe" id="farbe0" value="Schwarz" data-c="#120f0d"><span style="--c:#1d1815"><b class="vh">Schwarz</b></span></label><label><input type="radio" name="farbe" id="farbe1" value="Braun" data-c="#2e2017" checked><span style="--c:#4a3222"><b class="vh">Braun</b></span></label><label><input type="radio" name="farbe" id="farbe2" value="Dunkelblond" data-c="#4d3824"><span style="--c:#80603f"><b class="vh">Dunkelblond</b></span></label><label><input type="radio" name="farbe" id="farbe3" value="Blond" data-c="#6a5138"><span style="--c:#c2a274"><b class="vh">Blond</b></span></label><label><input type="radio" name="farbe" id="farbe4" value="Rot" data-c="#4a2414"><span style="--c:#8a3d1e"><b class="vh">Rot</b></span></label><label><input type="radio" name="farbe" id="farbe5" value="Grau" data-c="#5f605f"><span style="--c:#a2a4a3"><b class="vh">Grau</b></span></label></div></fieldset>
-          <button class="btn btn-tape" type="button" id="take">Diesen Schnitt anfragen</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="termin" class="dark">
     <div class="rule" aria-hidden="true"><span style="left:0px">0</span><span style="left:100px">10</span><span style="left:200px">20</span><span style="left:300px">30</span><span style="left:400px">40</span><span style="left:500px">50</span><span style="left:600px">60</span><span style="left:700px">70</span><span style="left:800px">80</span><span style="left:900px">90</span><span style="left:1000px">100</span><span style="left:1100px">110</span><span style="left:1200px">120</span><span style="left:1300px">130</span><span style="left:1400px">140</span><span style="left:1500px">150</span><span style="left:1600px">160</span><span style="left:1700px">170</span><span style="left:1800px">180</span><span style="left:1900px">190</span><span style="left:2000px">200</span><span style="left:2100px">210</span><span style="left:2200px">220</span><span style="left:2300px">230</span><span style="left:2400px">240</span><span style="left:2500px">250</span><span style="left:2600px">260</span><span style="left:2700px">270</span><span style="left:2800px">280</span><span style="left:2900px">290</span></div>
     <div class="wrap">
@@ -470,7 +390,6 @@
       <div class="mz-grid">
         <div class="slip">
           <form id="mz">
-            <div class="wish" id="wish" hidden><img id="wishP" alt="" referrerpolicy="no-referrer" hidden><span><b>Dein Schnitt:</b> <span id="wishT"></span></span><button type="button" id="wishX">Entfernen</button></div>
             <fieldset><legend>Für wen?</legend><div class="opts">
               <label><input type="radio" name="wer" id="wer1" value="Herren" checked><span>Herren</span></label>
               <label><input type="radio" name="wer" id="wer2" value="Damen"><span>Damen</span></label>
@@ -554,13 +473,11 @@
   <section class="voices dark">
     <div class="wrap">
       <div>
-        <h2 class="vh">Was Gäste sagen</h2>
-        <blockquote>„Ich komme seit 7 Jahren nun immer hierher und bin noch NIE enttäuscht worden!“<cite>David F., Rezension bei Google, 2026</cite></blockquote>
+        <h2>47 von 56 Rezensionen haben volle fünf Sterne.</h2>
       </div>
       <div class="score">
         <strong>4,6</strong> von 5 Sternen bei Google
         <div class="bar"><i></i></div>
-        <p>47 von 56 Rezensionen haben volle fünf Sterne.</p>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Haarschneiderei+Markt+12+D%C3%BCren" target="_blank" rel="noopener">Alle Rezensionen lesen</a>
       </div>
     </div>
@@ -604,8 +521,6 @@
 
 <div class="bar-m dark"><a class="btn btn-tape" href="#termin">Termin</a><a class="btn btn-line" href="tel:+4924215516557">Anrufen</a></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script src="kopf3d.js"></script>
 <script src="termine.js"></script>
 <script>
 (function(){
@@ -628,7 +543,7 @@
   paint();setInterval(paint,60000);
 
   /* Termine: Tage und freie Zeiten kommen aus termine.js, derselben Quelle wie der Salon-Kalender */
-  var list=[],now=new Date(),zeit=$('zeit'),prev=600,wunsch='',foto='',mine=null;
+  var list=[],now=new Date(),zeit=$('zeit'),prev=600,mine=null;
   for(var i=0;list.length<6;i++){
     var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),o=OPEN[d.getDay()];
     if(!o)continue;
@@ -688,30 +603,21 @@
   }
   HS.onChange(function(){showState();nextFree();if(!$('mz').hidden)tape()});
 
-  function setWish(s,f){wunsch=s;foto=f||'';$('wishP').hidden=!foto;if(foto)$('wishP').src=foto;$('wish').hidden=!s;$('wishT').textContent=s}
-  document.addEventListener('wunsch',function(e){
-    var w=e.detail;setWish(w.text,w.foto);
-    $(w.wer==='Damen'?'wer2':'wer1').checked=true;bartOpts();
-    if(w.bart)$('was6').checked=true;else if(/Bart/.test(val('was')))$('was1').checked=true;
-    tape();newForm();$('termin').scrollIntoView();
-  });
-  $('wishX').addEventListener('click',function(){setWish('')});
-
   $('mz').addEventListener('submit',function(e){
     e.preventDefault();
     var x=dayNow(),m=+zeit.value,du=dur(),ch=HS.chair(x.date,m,du);
     if(ch<0){tape();return}
-    var a=HS.add({date:x.date,start:m,dur:du,chair:ch,wer:val('wer'),was:val('was'),name:$('name').value.trim(),fon:$('fon').value,wunsch:wunsch,foto:foto,status:'neu',src:'Website'}),dl=$('sum');
+    var a=HS.add({date:x.date,start:m,dur:du,chair:ch,wer:val('wer'),was:val('was'),name:$('name').value.trim(),fon:$('fon').value,wunsch:'',status:'neu',src:'Website'}),dl=$('sum');
     mine=a.id;dl.textContent='';
-    [['Für',a.wer],['Leistung',a.was],['Wann',x.long+' um '+fmt(m)+' Uhr'],['Wunsch',wunsch],['Name',a.name],['Telefon',a.fon]].forEach(function(r){
+    [['Für',a.wer],['Leistung',a.was],['Wann',x.long+' um '+fmt(m)+' Uhr'],['Name',a.name],['Telefon',a.fon]].forEach(function(r){
       if(!r[1])return;var q=document.createElement('dt'),w=document.createElement('dd');q.textContent=r[0];w.textContent=r[1];dl.append(q,w)});
     showState();$('mz').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('termin').scrollIntoView();
   });
-  $('again').addEventListener('click',function(){mine=null;setWish('');newForm();tape()});
+  $('again').addEventListener('click',function(){mine=null;newForm();tape()});
   $('ics').addEventListener('click',function(){
     var c=HS.get(mine);if(!c)return;
     function st(m){return c.date.replace(/-/g,'')+'T'+String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')+'00'}
-    var s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Haarschneiderei//Demo//DE','BEGIN:VEVENT','UID:'+c.id+'@haarschneiderei-demo','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+st(c.start),'DTEND:'+st(c.start+c.dur),'SUMMARY:Friseurtermin Haarschneiderei','LOCATION:Markt 12\\, 52349 Düren','DESCRIPTION:'+(c.was+(c.wunsch?': '+c.wunsch:'')).replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Haarschneiderei//Demo//DE','BEGIN:VEVENT','UID:'+c.id+'@haarschneiderei-demo','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+st(c.start),'DTEND:'+st(c.start+c.dur),'SUMMARY:Friseurtermin Haarschneiderei','LOCATION:Markt 12\\, 52349 Düren','DESCRIPTION:'+c.was,'END:VEVENT','END:VCALENDAR'].join('\r\n');
     var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));l.download='friseurtermin.ics';l.click();setTimeout(function(){URL.revokeObjectURL(l.href)},5000);
   });
 
@@ -734,39 +640,6 @@
   var bar=document.querySelector('.bar-m');
   function sc(){bar.classList.toggle('on',scrollY>innerHeight*.9)}
   addEventListener('scroll',sc,{passive:true});sc();
-})();
-
-/* ===== Schnitt-Planer: Regler steuern den 3D-Kopf aus kopf3d.js ===== */
-(function(){
-  var $=function(i){return document.getElementById(i)},K=null,cv=$('head3d');
-  /* Name, oben (cm), Seiten (mm), Bart (mm), Richtung, Übergang */
-  var PRE=[['Buzz Cut',.5,3,0,1,1],['Crop',3,3,3,2,3],['Undercut',10,0,5,0,0],['Quiff',7,3,8,1,2],['Klassisch',5,12,0,0,0],['Vollbart',6,3,30,1,2]];
-  function v(n){return document.querySelector('[name='+n+']:checked').value}
-  function num(x){return String(x).replace('.',',')}
-  function read(){return{oben:+$('oben').value,seiten:+$('seiten').value,bart:+$('bart').value,fade:[0,1,2,3].filter(function(i){return $('fade'+i).checked})[0],stil:$('stil0').checked?0:$('stil1').checked?1:2,farbe:document.querySelector('[name=farbe]:checked').dataset.c}}
-  function update(){
-    $('obenO').textContent=num($('oben').value)+' cm';$('seitenO').textContent=$('seiten').value+' mm';$('bartO').textContent=+$('bart').value?$('bart').value+' mm':'ohne';
-    $('fadeH').textContent=$('fade0').checked?'Die Seiten sind überall gleich lang.':'Unten auf Haut rasiert, nach oben stufenlos länger. Am besten siehst du das von der Seite.';
-    if(K)K.update();
-  }
-  PRE.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',function(){$('oben').value=p[1];$('seiten').value=p[2];$('bart').value=p[3];$('stil'+p[4]).checked=true;$('fade'+p[5]).checked=true;update()});$('presets').append(b)});
-  $('ctrl').addEventListener('input',update);update();
-  /* Wer einen Fade wählt, sieht ihn gleich von schräg seitlich */
-  document.querySelectorAll('[name=fade]').forEach(function(e){e.addEventListener('change',function(){if(K)K.turn(e.id==='fade0'?.25:1.05)})});
-  $('take').addEventListener('click',function(){
-    var s=read(),x='oben '+num(s.oben)+' cm, Seiten '+s.seiten+' mm, '+(s.bart?'Bart '+s.bart+' mm':'ohne Bart')+', '+v('fade')+', '+v('stil')+' gestylt, Haarfarbe '+v('farbe');
-    document.dispatchEvent(new CustomEvent('wunsch',{detail:{text:x,bart:s.bart>0,wer:'Herren',foto:K?K.snap(220):''}}));
-  });
-  function load(){
-    Kopf3D(cv,{read:read,yaw:.55,small:matchMedia('(max-width:860px)').matches||navigator.maxTouchPoints>1}).then(function(k){
-      K=k;$('wait').hidden=true;k.update();var last=null;
-      cv.addEventListener('pointerdown',function(e){last=e.clientX;cv.setPointerCapture(e.pointerId)});
-      cv.addEventListener('pointermove',function(e){if(last===null)return;k.drag(e.clientX-last);last=e.clientX});
-      ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){last=null})});
-      $('turns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)k.turn(+b.dataset.a)});
-    }).catch(function(e){console.warn('3D-Kopf nicht verfügbar:',e);$('wait').textContent='Die Vorschau konnte nicht geladen werden. Deine Einstellungen kannst du trotzdem anfragen.'});
-  }
-  if('IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){io.disconnect();load()}},{rootMargin:'1500px'});io.observe(cv)}else load();
 })();
 
 /* ===== Panorama-Zeichner (WebGL, ohne Bibliothek) für Einstieg und Rundgang ===== */
