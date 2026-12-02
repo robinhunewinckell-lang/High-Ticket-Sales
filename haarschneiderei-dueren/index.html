@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Entwurf: nicht in Suchmaschinen aufnehmen -->
+<meta name="robots" content="noindex, nofollow">
+<title>Haarschneiderei Düren – Friseur am Markt 12</title>
+<meta name="description" content="Haarschneiderei, dein Friseur am Markt 12 in Düren. Montag bis Freitag 8:30–19:00, Samstag 8:30–17:00 Uhr. Telefon 02421 5516557.">
+<meta name="theme-color" content="#202427">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23202427'/%3E%3Crect x='34' y='20' width='32' height='60' fill='%23fff'/%3E%3Cpath d='M34 44l32-20v14L34 58z' fill='%23c5303a'/%3E%3Cpath d='M34 72l32-20v14L44 80H34z' fill='%232a50a0'/%3E%3Crect x='28' y='12' width='44' height='10' rx='4' fill='%23c9ced1'/%3E%3Crect x='28' y='78' width='44' height='10' rx='4' fill='%23c9ced1'/%3E%3C/svg%3E">
+<!--
+  PITCH-DEMO – Entwurf zum Vorzeigen beim Inhaber.
+  Quelle: Google-Maps-Profil (Stand 2. Dezember 2026).
+  Fotos nur verlinkt, nicht kopiert: Fassade Sept. 2026, Haarschnitt Mai 2024 (Gäste-Uploads),
+  Innenraum Okt. 2019. VOR DEM LIVEGANG durch eigene, aktuelle Fotos ersetzen.
+  ANPASSEN: Preise (id="preise"), Leistungen, Impressum, Datenschutz.
+-->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"HairSalon",
+  "name":"Haarschneiderei",
+  "telephone":"+49 2421 5516557",
+  "address":{"@type":"PostalAddress","streetAddress":"Markt 12","postalCode":"52349","addressLocality":"Düren","addressCountry":"DE"},
+  "geo":{"@type":"GeoCoordinates","latitude":50.8029218,"longitude":6.4839854},
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:30","closes":"17:00"}
+  ]
+}
+</script>
+<style>
+  /* Layout: Der Seitenanfang IST die Fassade am Markt 12 – Kacheln, Stahlschrift, Vordach, Schaufenster.
+     Danach ruhig: Maßzettel (Termin), Handwerk, Stimmen, Anfahrt. Keine externen Schriften (DSGVO). */
+  :root{
+    --tile:#d9bf7c; --tile-hi:#e4cf95; --grout:#b3975a;
+    --green:#1d4a36; --green-hi:#2a6149; --green-deep:#12382a;
+    --iron:#202427; --iron-2:#2d3337; --steel:#c9ced1;
+    --paper:#eef0ee; --white:#fdfdfc; --ink:#1c2123; --muted:#59625f; --line:#cfd4d0;
+    --red:#b92b36; --blue:#2a50a0; --tape:#f0c83c;
+    --display:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --gut:max(20px,env(safe-area-inset-left,0px));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font:17px/1.6 var(--body);color:var(--ink);background:var(--paper)}
+  a{color:inherit}
+  img{display:block;width:100%;height:100%;object-fit:cover;background:var(--iron-2)}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .dark :focus-visible,.dark:focus-visible{outline-color:var(--tape)}
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--gut)}
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;text-wrap:balance}
+  h2{font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.01em}
+  h3{font-size:1.3rem}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2px solid transparent;border-radius:4px;font-family:var(--display);font-weight:700;font-size:1.08rem;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+  .btn-tape{background:var(--tape);color:var(--ink)} .btn-tape:hover{background:#ffdc5c}
+  .btn-line{border-color:currentColor;background:none} .btn-line:hover{background:rgba(255,255,255,.12)}
+  .btn-green{background:var(--green);color:#fff} .btn-green:hover{background:var(--green-hi)}
+
+  /* Kopfzeile */
+  .top{position:sticky;top:0;z-index:20;background:var(--iron);color:#fff}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+  .brand{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
+  .top nav{display:flex;gap:28px}
+  .top nav a{text-decoration:none;color:#d3d8da;font-size:.97rem} .top nav a:hover{color:#fff}
+  .top .tel{font-family:var(--display);font-weight:700;text-decoration:none;font-size:1.1rem;white-space:nowrap}
+
+  /* Fassade */
+  .facade{position:relative;background-color:var(--tile);
+    background-image:
+      linear-gradient(112deg,rgba(255,255,255,.28),transparent 42%,rgba(60,40,0,.16)),
+      linear-gradient(90deg,var(--grout) 2px,transparent 2px),
+      linear-gradient(var(--grout) 2px,transparent 2px),
+      linear-gradient(90deg,var(--tile-hi) 50%,transparent 50%);
+    background-size:100% 100%,34px 62px,34px 62px,68px 124px}
+  .facade::before{content:"";position:absolute;inset:0 auto 0 50%;width:min(58%,714px);transform:translateX(-42%);background-color:var(--green);
+    background-image:linear-gradient(112deg,rgba(255,255,255,.16),transparent 50%),linear-gradient(90deg,var(--green-deep) 2px,transparent 2px),linear-gradient(var(--green-deep) 2px,transparent 2px);
+    background-size:100% 100%,34px 62px,34px 62px}
+  .facade .wrap{position:relative;padding-block:26px 34px}
+  .draft{display:inline-block;background:var(--white);color:var(--ink);font-size:.85rem;padding:4px 12px;border-radius:3px}
+  .sign{display:block;width:min(100%,780px);margin:6px auto 0;overflow:visible}
+
+  /* Vordach */
+  .canopy{position:relative;z-index:2;background:var(--iron);color:#fff;box-shadow:0 14px 26px -8px rgba(0,0,0,.6);border-top:5px solid #3b4348}
+  .canopy .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-block:24px}
+  .canopy h1{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+  .status{display:flex;align-items:center;gap:10px;margin-top:6px;color:#d3d8da}
+  .status::before{content:"";width:10px;height:10px;border-radius:50%;background:#e0705f;flex:none}
+  .status.open::before{background:#63c987}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Schaufenster + Barber-Poles */
+  .shop{background:linear-gradient(#15181a,#2b3135)}
+  .shop .wrap{display:grid;grid-template-columns:auto 1fr 1.75fr 1fr auto;gap:12px;align-items:stretch;padding-block:0}
+  .pane{height:clamp(250px,32vw,400px);border:solid #444d52;border-width:0 5px 8px;overflow:hidden;position:relative}
+  .pane::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2) 0 12%,transparent 12.2% 20%,rgba(255,255,255,.1) 20.2% 25%,transparent 25.2%);pointer-events:none}
+  .hands img{object-position:60% 50%;transform:scale(1.75);transform-origin:82% 42%}
+  .pole{align-self:start;margin-top:46px;width:38px;display:grid;justify-items:center}
+  .pole i{display:block;width:38px;height:18px;border-radius:5px;background:linear-gradient(90deg,#70787c,#fff 38%,#8b9498 70%,#596165)}
+  .pole b{display:block;width:30px;height:150px;position:relative;overflow:hidden;background:#fff}
+  .pole b::before{content:"";position:absolute;inset:-85px 0 0;background:repeating-linear-gradient(-35deg,#fff 0 11px,var(--red) 11px 22px,#fff 22px 33px,var(--blue) 33px 44px);animation:pole 4s linear infinite}
+  .pole b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 35%,rgba(255,255,255,.4) 45%,transparent 60%,rgba(0,0,0,.45))}
+  @keyframes pole{to{transform:translateY(53.7px)}}  /* 44px / cos(35°) = nahtlose Wiederholung */
+
+  /* Licht an der Fassade: abends automatisch, per Schalter jederzeit */
+  .facade::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 70% at 50% 52%,rgba(255,196,110,.2),transparent),rgba(7,12,24,.8);opacity:0;transition:opacity .6s;pointer-events:none}
+  .facade .wrap{z-index:1}
+  .night .facade::after{opacity:1}
+  .glow{opacity:0;filter:blur(13px)} .night .glow{opacity:1;animation:flick 1.1s}
+  @keyframes flick{0%,12%,20%,34%{opacity:0}8%,16%,26%{opacity:.8}46%,100%{opacity:1}}
+  .night .pole b{box-shadow:0 0 26px 5px rgba(255,236,205,.5)}
+  .pane img{transition:filter .6s} .night .pane img{filter:brightness(1.06) saturate(1.12) sepia(.14)}
+  .night .shop{background:linear-gradient(#080a0d,#171b1f)}
+  .fac-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .light{display:flex;align-items:center;gap:9px;min-height:44px;background:var(--iron);color:#fff;border:0;border-radius:4px;padding:6px 14px;cursor:pointer;font-size:.92rem}
+  .light i{width:34px;height:20px;border-radius:10px;background:#59636a;position:relative;flex:none;transition:background .2s}
+  .light i::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}
+  .light[aria-pressed=true] i{background:#c8911c} .light[aria-pressed=true] i::after{transform:translateX(14px)}
+  .nextfree{background:none;border:0;border-bottom:1.5px solid var(--tape);color:#fff;cursor:pointer;margin-top:8px;padding:4px 0;text-align:left}
+  .nextfree b{color:var(--tape)}
+
+  /* Schere schneidet beim Scrollen die Naht auf */
+  .cut{position:relative;height:56px;overflow:hidden;--x:0;background:var(--white)}
+  .cut::before{content:"";position:absolute;left:calc(var(--x)*100%);right:0;top:27px;border-top:2px dashed #8f9a94}
+  .cut::after{content:"";position:absolute;left:0;width:calc(var(--x)*100%);top:26px;height:4px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .cut svg{position:absolute;top:4px;left:calc(var(--x)*100%);width:66px;height:48px;margin-left:-56px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .cut .a{transform:rotate(var(--o,14deg));transform-origin:34px 24px} .cut .b{transform:rotate(calc(var(--o,14deg)*-1));transform-origin:34px 24px}
+
+  /* Schnitt-Planer */
+  .plan{background:var(--white)}
+  .plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center;margin-top:40px}
+  .mirror{position:relative;background:linear-gradient(160deg,#dfe6e3,#b9c6c1);border:12px solid #6d5a36;outline:3px solid #a98d53;outline-offset:-8px;box-shadow:0 24px 40px -26px rgba(0,0,0,.7);max-width:460px;width:100%;justify-self:center}
+  .mirror canvas{display:block;width:100%;height:auto}
+  .ctrl{display:grid;gap:24px}
+  .sl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+  .sl label{font-family:var(--display);font-weight:700;font-size:1.12rem} .sl output{font:700 1.3rem var(--display);font-variant-numeric:tabular-nums}
+  .sl input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--green);cursor:pointer}
+  .opts.cols label span{width:46px;height:46px;border-radius:50%;padding:0;background:var(--c);border:3px solid var(--white);box-shadow:0 0 0 1.5px #a8b1ac}
+  .opts.cols input:checked+span{background:var(--c);border-color:var(--white);box-shadow:0 0 0 3.5px var(--green)}
+  .wish{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#dcebe2;padding:12px 16px}
+  .wish img{width:62px;height:70px;flex:none} .wish>span{flex:1;min-width:0}
+  .wish button{background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
+
+  .tape .busy{position:absolute;bottom:0;height:24px;background:repeating-linear-gradient(-45deg,rgba(28,33,35,.62) 0 3px,transparent 3px 7px);left:calc(var(--th)/2 + (100% - var(--th))*var(--p));width:calc((100% - var(--th))*var(--w));transform:translateX(-50%)}
+  .hint{color:var(--muted);font-size:.93rem;margin-top:8px}
+  .state{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;background:#fbf0c5;font-weight:650}
+  .state.ok{background:var(--green);color:#fff} .state.no{background:#f6d9d7}
+  .done .btns{display:flex;gap:10px;flex-wrap:wrap} .done .btn-plain{border-color:#a8b1ac}
+
+  /* 360°-Rundgang */
+  .tour{background:#14181a;color:#fff;padding-bottom:0}
+  .tour .lead{color:#b9c2c5}
+  .tour-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+  .spots{display:flex;gap:8px;flex-wrap:wrap}
+  .spots button{min-height:46px;padding:8px 18px;background:none;border:1.5px solid #66727a;border-radius:4px;cursor:pointer} .spots button:hover{border-color:#fff}
+  .spots [aria-pressed=true]{background:var(--tape);border-color:var(--tape);color:var(--ink)}
+  .view{position:relative;height:min(70vh,620px);overflow:hidden;background:#0b0d0e}
+  .view>img{position:absolute;inset:0;filter:brightness(.55)}
+  .view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .5s} .view canvas.on{opacity:1} .view canvas:active{cursor:grabbing}
+  .view canvas:focus-visible{outline-offset:-6px}
+  .start{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px} .start small{max-width:44ch;color:#e0e5e7}
+  .view .cap{position:absolute;left:0;bottom:0;background:rgba(20,24,26,.82);padding:8px 14px;font-size:.88rem}
+
+  section{padding-block:clamp(64px,9vw,112px)}
+  .lead{max-width:56ch;color:var(--muted);margin-top:16px;font-size:1.08rem}
+
+  /* Maßzettel */
+  .mz-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:start;margin-top:44px}
+  .mz-grid>*{min-width:0}
+  .slip{background:var(--white);padding:clamp(22px,3.5vw,42px);position:relative;box-shadow:0 22px 40px -30px rgba(0,0,0,.55)}
+  .slip::before{content:"";position:absolute;inset:9px;border:2px dashed #b9c1bc;pointer-events:none}
+  .slip form{position:relative;display:grid;gap:28px}
+  fieldset{border:0;min-width:0}
+  legend,.lab{font-family:var(--display);font-weight:700;font-size:1.12rem;margin-bottom:10px;display:block}
+  .opts{display:flex;flex-wrap:wrap;gap:9px}
+  .opts label{position:relative;cursor:pointer}
+  .opts input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .opts span{display:block;padding:10px 17px;border:1.5px solid #a8b1ac;border-radius:4px;line-height:1.3}
+  .opts label:hover span{border-color:var(--green)}
+  .opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+  .opts input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+  .days span{text-align:center;min-width:66px;padding-inline:10px} .days small{display:block;font-size:.84rem;opacity:.85}
+
+  .time-head{display:flex;justify-content:space-between;align-items:baseline}
+  .time-head output{font-family:var(--display);font-weight:700;font-size:1.6rem;font-variant-numeric:tabular-nums}
+  .tape{--th:26px;position:relative;height:74px;background:var(--tape);border-radius:3px;box-shadow:inset 0 -9px 14px -9px rgba(120,80,0,.5);overflow:hidden}
+  .tape .tick{position:absolute;top:0;width:1.5px;height:13px;background:var(--ink);left:calc(var(--th)/2 + (100% - var(--th))*var(--p))}
+  .tape .tick.h{height:23px}
+  .tape .tick em{position:absolute;top:25px;left:0;transform:translateX(-50%);font:700 .95rem var(--display)}
+  .tape input{position:absolute;inset:0;width:100%;height:100%;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize}
+  .tape input::-webkit-slider-runnable-track{height:74px}
+  .tape input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--th);height:74px;border:3px solid var(--red);border-radius:3px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--red) 0 calc(50% + 1px),transparent 0)}
+  .tape input::-moz-range-thumb{width:20px;height:68px;border:3px solid var(--red);border-radius:3px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--red) 0 calc(50% + 1px),transparent 0)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .two input{width:100%;min-height:48px;border:0;border-bottom:2px solid #7b8580;background:transparent;padding:6px 2px;border-radius:0}
+  .done{position:relative}
+  .done dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:24px 0;padding-block:18px;border-block:1.5px solid var(--line)}
+  .done dt{color:var(--muted)} .done dd{font-weight:650;overflow-wrap:anywhere}
+  .done .note{background:#fbf0c5;padding:14px 16px;margin-bottom:22px}
+
+  .prices h3{font-size:1.6rem;margin-bottom:14px}
+  .prices table{width:100%;border-collapse:collapse}
+  .prices th,.prices td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+  .prices td{text-align:right;color:var(--muted);white-space:nowrap}
+  .prices td::before{content:"";display:inline-block;width:40px;border-bottom:1.5px dotted #7b8580;margin-right:6px}
+  .prices p{margin-top:18px;color:var(--muted);font-size:.96rem}
+
+  /* Handwerk */
+  .craft{background:var(--white)}
+  .craft .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,84px);align-items:center}
+  .craft figure{aspect-ratio:4/5;overflow:hidden}
+  .craft p{margin-top:18px;max-width:54ch}
+  .facts{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+  .facts li{padding:15px 0;border-bottom:1px solid var(--line)}
+  .facts b{font-family:var(--display);font-size:1.15rem;display:block}
+  .facts span{color:var(--muted)}
+
+  /* Stimmen: grüne Kacheln wie an der Fassade */
+  .voices{color:#fff;background-color:var(--green);background-image:linear-gradient(90deg,var(--green-deep) 2px,transparent 2px),linear-gradient(var(--green-deep) 2px,transparent 2px);background-size:34px 62px}
+  .voices .wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(32px,6vw,80px);align-items:end}
+  .voices blockquote{font:700 clamp(1.9rem,4.4vw,3.2rem)/1.14 var(--display);text-wrap:balance}
+  .voices cite{display:block;font:normal 1rem var(--body);margin-top:20px;color:#d5e4db}
+  .score{background:var(--green-deep);padding:28px}
+  .score strong{font:700 4.2rem/1 var(--display);display:block}
+  .score .bar{height:10px;background:#426c59;margin:18px 0 10px}
+  .score .bar i{display:block;height:100%;width:83.9%;background:var(--tape)} /* 47 von 56 */
+  .score p{color:#d5e4db} .score a{display:inline-block;margin-top:14px;color:#fff}
+
+  /* Anfahrt */
+  .find{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
+  .find>*{min-width:0}
+  .find figure{aspect-ratio:3/4}
+  .find address{font-style:normal;font-size:1.25rem;margin-top:18px;line-height:1.5}
+  .hours{list-style:none;margin:28px 0;border-top:1px solid var(--line)}
+  .hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .hours .today{font-weight:700;color:var(--green)}
+  .find .status{color:var(--ink);margin-top:20px}
+  .find .btn-line:hover{background:#dde2de}
+  .map{margin-top:56px;height:340px;background:#dce2de;display:grid;place-items:center;text-align:center}
+  .map div{padding:24px;max-width:480px} .map small{display:block;margin-top:14px;color:var(--muted)}
+  .map iframe{width:100%;height:100%;border:0}
+
+  /* Einstieg: Beim Scrollen geht die Kamera auf die Tür zu, die Flügel gleiten auf, dahinter steht das echte 360°-Bild */
+  .scene{height:250vh;background:#101315}
+  .stage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:520px;overflow:hidden;background:#101315;color:#fff}
+  .room,.room img,.room canvas{position:absolute;inset:0;width:100%;height:100%}
+  .room canvas{opacity:0;transition:opacity .6s} .room canvas.on{opacity:1}
+  .room::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,12,14,.82));opacity:var(--d,0)}
+  .front{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(220px,45%);will-change:transform}
+  .facade{display:flex;min-height:0;padding:22px var(--gut) 26px;justify-content:center}
+  .facade .sign{position:relative;z-index:1;width:min(100%,860px);height:100%;margin:0}
+  .fac-top{position:absolute;z-index:2;inset:16px var(--gut) auto}
+  .shop{display:grid;grid-template-columns:minmax(96px,1fr) minmax(0,290px) minmax(0,540px) minmax(0,290px) minmax(96px,1fr);min-height:0;background:none!important}
+  .wall{background:linear-gradient(#15181a,#2b3135);display:grid;justify-items:center;transition:background .6s} .night .wall{background:linear-gradient(#080a0d,#171b1f)}
+  .pane{height:auto;min-height:0;border-width:0 8px 14px}
+  .pole{margin-top:34px}
+  .door{position:relative;border:solid #30373b;border-width:8px 8px 0;overflow:hidden;min-height:0}
+  .door::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(0,0,0,.55)}
+  .leaf{position:absolute;top:0;bottom:0;width:50%;border:solid #3d464b;border-width:0 7px 16px;background:linear-gradient(115deg,rgba(255,255,255,.3) 0 14%,rgba(190,215,225,.12) 14.3% 30%,rgba(255,255,255,.2) 30.3% 37%,rgba(190,215,225,.1) 37.3%);display:grid;place-items:center;will-change:transform}
+  .leaf.l{left:0}.leaf.r{right:0}
+  .leaf span{font:700 clamp(.8rem,1.5vw,1.25rem) var(--display);letter-spacing:.12em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .leaf::after{content:"";position:absolute;top:38%;height:26%;width:6px;border-radius:3px;background:linear-gradient(90deg,#fff,#7c878c)} .leaf.l::after{right:9px}.leaf.r::after{left:9px}
+  .say{position:absolute;left:max(var(--gut),calc(50vw - 590px));right:var(--gut);bottom:clamp(60px,11vh,120px);font:700 clamp(3.2rem,11vw,9.5rem)/.94 var(--display);letter-spacing:-.025em;text-wrap:balance;opacity:0}
+  .enter{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(20,24,26,.88);padding:9px 18px;border-radius:4px;font-weight:650;white-space:nowrap;pointer-events:none}
+  .enter i{width:10px;height:10px;border:solid var(--tape);border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-5px;animation:nod 1.4s ease-in-out infinite alternate}
+  @keyframes nod{to{transform:translateY(5px) rotate(45deg)}}
+  @media (prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative;top:0}.enter,.say{display:none}.enter i{animation:none}}
+
+  h2{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;letter-spacing:-.025em}
+
+  /* Holzwand mit Silberspiegel, wie im Salon */
+  .plan{color:#fff;background-color:#74401b;background-image:
+      radial-gradient(ellipse 60% 60% at 27% 48%,rgba(255,205,130,.34),transparent 70%),
+      linear-gradient(rgba(20,8,0,.42),transparent 22%,transparent 70%,rgba(20,8,0,.6)),
+      repeating-linear-gradient(90deg,rgba(25,9,0,.75) 0 3px,rgba(255,200,140,.16) 3px 5px,transparent 5px 126px,rgba(0,0,0,.14) 126px 252px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='504' height='900'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.085 .0035' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .01 1.9 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='504' height='900' filter='url(%23w)'/%3E%3C/svg%3E")}
+  .plan .lead{color:#fbe9d3}
+  .plan h2{text-shadow:0 3px 18px rgba(30,10,0,.55)}
+  .cut{z-index:1}
+  .mirror{max-width:540px;border:0;outline:0;padding:26px;background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 3px,transparent 3px 9px),repeating-linear-gradient(-45deg,rgba(0,0,0,.2) 0 3px,transparent 3px 9px),
+      linear-gradient(135deg,#f2f1ea,#8d8b80 22%,#d9d7cc 40%,#77756a 62%,#e9e7dd 82%,#8a887c);
+    box-shadow:0 0 0 3px #55534a,inset 0 0 0 4px #5d5b51,inset 0 0 0 7px #f0eee4,0 34px 60px -14px rgba(20,6,0,.85),0 0 90px rgba(255,214,150,.28)}
+  .mirror canvas{background:radial-gradient(ellipse at 50% 36%,#f2f6f4,#b2c1bb);box-shadow:inset 0 0 40px rgba(0,0,0,.3)}
+  .plan #ctrl{background:rgba(24,14,8,.84);padding:clamp(20px,3vw,36px);border-radius:4px}
+  .plan .opts span{border-color:#a98d72} .plan .opts label:hover span{border-color:#fff} .plan .opts input:checked+span{background:var(--tape);border-color:var(--tape);color:var(--ink)}
+  .plan .opts.cols span{border-color:#241610;box-shadow:0 0 0 1.5px #a98d72} .plan .opts.cols input:checked+span{background:var(--c);border-color:#241610;box-shadow:0 0 0 4px var(--tape)}
+  .plan .sl input{accent-color:var(--tape)}
+
+  .mirbox{justify-self:center;width:100%;max-width:540px}
+  .glass{position:relative;aspect-ratio:.88;background:radial-gradient(ellipse at 50% 34%,#eef2ef,#a9b8b1);box-shadow:inset 0 0 40px rgba(0,0,0,.3);overflow:hidden}
+  .mirror .glass canvas{position:absolute;inset:0;width:100%;height:100%;background:none;box-shadow:none;touch-action:pan-y;cursor:grab} .mirror .glass canvas:active{cursor:grabbing}
+  .turns{display:flex;gap:8px;justify-content:center;margin-top:18px}
+  .turns button{min-height:46px;padding:8px 20px;border:1.5px solid #c9ab8c;border-radius:4px;background:rgba(24,14,8,.84);cursor:pointer} .turns button:hover{border-color:#fff}
+  .credit{display:block;text-align:center;margin-top:10px;color:#f3dcc1;font-size:.8rem}
+
+  .glass{background:#25282a!important}
+  .wait{position:absolute;inset:auto 0 46%;text-align:center;color:#dfe3e1;padding:0 24px}
+  .fadehint{margin-top:10px;color:#e6cfb5;font-size:.93rem}
+  .opts button{padding:10px 15px;border:1.5px solid #a98d72;border-radius:4px;background:none;cursor:pointer;line-height:1.3} .opts button:hover{border-color:#fff}
+
+  @media (max-width:860px){.mirbox{display:contents}.mirror{position:sticky;top:72px;z-index:3;max-width:none;padding:12px}.mirror .glass{aspect-ratio:1.12}.turns{margin-top:0}.credit{margin-top:-8px}.plan-grid{gap:18px}.wish{flex-wrap:wrap}.wish button{flex-basis:100%;text-align:left;min-height:32px}}
+
+  /* Schneidematte: darauf liegen Maßzettel und Preisschild */
+  #termin{position:relative;color:#fff;background-color:#1b5a47;background-image:linear-gradient(rgba(255,255,255,.2) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.2) 1.5px,transparent 1.5px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:0 40px}
+  #termin .lead{color:#e1efe8}
+  .rule{position:absolute;inset:0 0 auto;height:40px;overflow:hidden;background:#154837;border-bottom:1.5px solid rgba(255,255,255,.5)}
+  .rule span{position:absolute;top:8px;padding-left:7px;font:700 .95rem var(--display);color:#cfe3d9}
+  .rule::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 10px)}
+  .slip,.prices{color:var(--ink)} .slip{box-shadow:0 2px 3px rgba(0,0,0,.35),0 34px 50px -18px rgba(0,22,14,.75)}
+  .prices{position:relative;background:#f3e6c4;padding:74px 30px 30px;clip-path:polygon(50px 0,calc(100% - 50px) 0,100% 50px,100% 100%,0 100%,0 50px)}
+  .prices::before{content:"";position:absolute;top:20px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#1b5a47;box-shadow:0 0 0 5px #b99145,inset 0 3px 5px rgba(0,0,0,.5)}
+  .prices h3{font-size:2rem} .prices th,.prices td{border-color:#d5c18d}
+  .tagbox{filter:drop-shadow(0 22px 22px rgba(0,22,14,.55));rotate:1.6deg}
+  .state.ok{display:inline-block;background:none;border:5px double var(--green);color:var(--green);font:700 1.9rem/1.1 var(--display);padding:12px 22px;rotate:-5deg;animation:stamp .4s cubic-bezier(.2,1.4,.5,1)}
+  @keyframes stamp{from{transform:scale(2.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.state.ok{animation:none}}
+
+  .voices cite{letter-spacing:normal}
+  @media (min-width:861px) and (max-height:780px){.front{grid-template-rows:minmax(0,1fr) auto 37%}.facade{padding-block:12px 14px}.canopy .wrap{padding-block:12px}.canopy h1{font-size:1.7rem}.pole{margin-top:16px}}
+  @media (max-width:860px){.leaf span{display:none}.facade{padding-block:62px 14px}.fac-top{top:8px}.shop{grid-template-columns:52px minmax(0,1fr) 52px}.shop .pane{display:none}.canopy .wrap{padding-block:16px;gap:14px}.scene{height:230vh}.mirror{padding:16px}.tagbox{rotate:none}}
+  .craft{padding-block:0}
+  @media (min-width:861px){
+    .craft .wrap{max-width:none;padding:0;grid-template-columns:1.1fr 1fr;gap:0}
+    .craft figure{aspect-ratio:auto;height:100%;min-height:min(100vh,860px)}
+    .craft .wrap>div{padding:72px max(var(--gut),calc(50vw - 590px)) 72px clamp(32px,5vw,80px)}
+  }
+  @media (max-width:860px){.craft .wrap{padding:0;gap:0}.craft .wrap>div{padding:44px var(--gut) 64px}}
+  .craft h2,.find h2{font-size:clamp(2.3rem,5vw,4.2rem)}
+  .voices blockquote{font-size:clamp(2.2rem,6vw,4.9rem);line-height:1.02;letter-spacing:-.02em}
+
+  footer{background:var(--iron);color:#c3cacd;padding-block:40px;font-size:.93rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px 40px;flex-wrap:wrap}
+  footer nav{display:flex;gap:20px} footer a{color:#fff}
+
+  .bar-m{display:none}
+  @media (max-width:860px){
+    .top nav{display:none}
+    .shop{grid-template-columns:52px minmax(0,1fr) 52px}
+    .shop .pane{display:none}
+    .pole{width:28px;margin-top:34px} .pole i{width:28px} .pole b{width:22px;height:130px}
+    .facade{padding-block:62px 14px}
+    .leaf span{display:none}
+    .fac-top{top:8px}
+    .canopy .wrap{padding-block:16px;gap:14px}
+    .scene{height:230vh}
+    .mirror{padding:16px}
+    .tagbox{rotate:none}
+    .facade::before{width:66%}
+    .mz-grid,.craft .wrap,.voices .wrap,.find{grid-template-columns:1fr}
+    .plan-grid{grid-template-columns:1fr}
+    .mirror{max-width:400px}
+    .view{height:440px}
+    .actions{width:100%} .actions .btn{flex:1;padding-inline:12px}
+    .craft figure{aspect-ratio:1}
+    .find figure{aspect-ratio:1;order:2}
+    .bar-m{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:30;background:var(--iron);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));gap:8px;color:#fff;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+    .bar-m.on{transform:none;visibility:visible}
+    footer{padding-bottom:110px}
+  }
+  @media (max-width:480px){.two{grid-template-columns:1fr}.tape .tick em{font-size:.82rem}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pole b::before,.night .glow{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top dark">
+  <div class="wrap">
+    <a class="brand" href="#start">HAARSCHNEIDEREI</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#planer">Schnitt-Planer</a><a href="#termin">Termin</a><a href="#preise">Preise</a><a href="#rundgang">Rundgang</a><a href="#anfahrt">Anfahrt</a>
+    </nav>
+    <a class="tel" href="tel:+4924215516557">02421 5516557</a>
+  </div>
+</header>
+
+<main id="start">
+  <div class="scene" id="scene">
+    <div class="stage dark">
+      <div class="room" aria-hidden="true">
+        <img referrerpolicy="no-referrer" alt="" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9REf30pUDaMm87aCpvtQFa2L-k8z7BoHBjMU2pGyy7kgXOBkbWNAB1-effJrS0Om8y16yJepE1yR7wVNHserH8hRh-u3gbRcBvMfpW2SXeRTp0jDwDdd71VlGdEEVM0nFL5u_nidg=w1600-h1000-k-no-pi0-ya310-ro0-fo90">
+        <canvas id="walk"></canvas>
+      </div>
+      <p class="say" id="say1" aria-hidden="true">Komm rein.</p>
+      <p class="say" id="say2" aria-hidden="true">Such dir einen Stuhl aus.</p>
+      <div class="front" id="front">
+        <div class="facade">
+          <div class="fac-top"><span class="draft">Entwurf zur Ansicht</span><button class="light" type="button" id="light" aria-pressed="false"><i></i>Licht</button></div>
+          <svg class="sign" viewBox="0 0 650 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#d4d9db"/><stop offset=".55" stop-color="#aeb6ba"/><stop offset="1" stop-color="#eef1f2"/></linearGradient>
+          <g id="word" fill-rule="evenodd">
+            <path transform="translate(62 -56)" d="M102.5 190.4L74.9 190.4C75.6 168.9 75.9 150.2 75.9 134.4L26.7 134.4C26.7 148.6 27 167.3 27.6 190.4L0 190.4C0.8 168.9 1.3 146.8 1.3 123.9C1.3 100.8 0.8 80.6 0 63.3L27.6 63.3C26.9 81.6 26.5 98.5 26.5 114.1L76.1 114.1C76.1 100.3 75.7 83.4 74.9 63.3L102.5 63.3C101.6 79.8 101.2 100 101.2 123.9C101.2 148.9 101.6 171 102.5 190.4ZM235.4 190.4L204.1 190.4C204.1 186.1 201.2 174 195.2 153.9L150.1 153.9C144 173.6 140.9 185.8 140.9 190.4L111.5 190.4C111.5 187.9 119.1 167.1 134.3 127.9C149.5 88.8 157.1 67.3 157.1 63.3L194.1 63.3C194.1 67 200.9 88.2 214.7 127C228.5 165.8 235.4 186.9 235.4 190.4ZM190.2 135.3C179.1 101.7 173.6 83.5 173.6 80.8L172 80.8C172 83.3 166.2 101.5 154.7 135.3ZM368.2 190.4L336.9 190.4C336.9 186.1 334 174 328.1 153.9L282.9 153.9C276.8 173.6 273.8 185.8 273.8 190.4L244.4 190.4C244.4 187.9 252 167.1 267.2 127.9C282.4 88.8 290 67.3 290 63.3L326.9 63.3C326.9 67 333.8 88.2 347.5 127C361.3 165.8 368.2 186.9 368.2 190.4ZM323.1 135.3C311.9 101.7 306.4 83.5 306.4 80.8L304.8 80.8C304.8 83.3 299.1 101.5 287.5 135.3ZM480.1 190.4L451.2 190.4C443.7 167.4 437.9 153.2 433.8 147.8C429.8 142.4 423.3 139.6 414.3 139.6C410.5 139.6 406.9 139.7 403.5 139.7C403.5 156.5 403.8 173.4 404.3 190.4L377.2 190.4C378 170.8 378.5 148.6 378.5 123.9C378.5 100.2 378 80 377.2 63.3L394.1 63.3C396 63.3 400.1 63.2 406.3 63C412.6 62.8 418.3 62.7 423.6 62.7C453.5 62.7 468.4 72.9 468.4 93.4C468.4 109.6 459.9 120.9 442.8 127.2L442.8 128.7C449.4 130.5 455.2 135.7 460.1 144.1C465.1 152.5 471.7 168 480.1 190.4ZM443.5 100.6C443.5 87.6 435.2 81.2 418.5 81.2C412.4 81.2 407 81.6 402.3 82.5C403 92.6 403.4 105.8 403.4 122C406.9 122.1 410 122.2 412.4 122.2C433.2 122.2 443.5 115 443.5 100.6Z"/>
+            <path transform="translate(8 110)" d="M53.7 93.5C53.7 108.7 42.8 116.4 20.8 116.4C13.3 116.4 6.4 115.5 0 113.7L2.9 100.6C9.2 102.8 15.2 103.9 20.8 103.9C27.1 103.9 31.5 103.3 34.3 102.1C37 100.9 38.4 98.8 38.4 96C38.4 93 37.1 90.5 34.5 88.5C32.3 86.7 27.8 84.3 21 81.4C14.8 78.8 10.2 75.9 7.2 72.8C3.4 68.8 1.5 64 1.5 58.2C1.5 51.5 4 46.2 9 42.4C14 38.6 21.1 36.7 30.5 36.7C38.1 36.7 44.6 37.4 49.7 38.7L47.6 51.7C42.3 49.8 36.6 48.8 30.5 48.8C21.2 48.8 16.6 51.3 16.6 56.2C16.6 58.8 17.7 60.9 19.9 62.6C21.7 64 25.8 66 32.1 68.5C38.8 71.2 43.8 74.2 47.1 77.4C51.5 81.7 53.7 87.1 53.7 93.5ZM120.3 100.4L119.3 113.8C113.7 115.2 108.3 115.8 102.9 115.8C89.5 115.8 79.3 112.1 72.2 104.7C65.2 97.3 61.7 88.3 61.7 77.8C61.7 66.8 65.5 57.2 72.9 49.1C80.3 41 90.5 36.9 103.5 36.9C108.3 36.9 112.8 37.5 117 38.6L115 52.1C110.4 50.6 106 49.9 101.8 49.9C93.8 49.9 87.9 52.4 84.1 57.4C80.2 62.4 78.3 68.5 78.3 75.7C78.3 83 80.5 89.4 85.1 94.8C89.7 100.2 96.2 102.9 104.4 102.9C109.3 102.9 114.6 102.1 120.3 100.4ZM189.8 114.3L173.2 114.3C173.6 101.3 173.8 90.1 173.8 80.6L144.3 80.6C144.3 89.1 144.5 100.4 144.8 114.3L128.3 114.3C128.8 101.4 129 88.1 129 74.4C129 60.5 128.8 48.4 128.3 38L144.8 38C144.4 48.9 144.1 59.1 144.1 68.4L173.9 68.4C173.9 60.2 173.7 50 173.2 38L189.8 38C189.2 47.9 189 60 189 74.4C189 89.3 189.2 102.6 189.8 114.3ZM260.7 114.3L246.2 114.3C246.2 112.7 240.8 104.2 230.1 88.9C218.8 72.8 212.4 61.7 210.9 55.8L209.9 55.8C210.9 64.3 211.4 72.1 211.4 79C211.4 88.6 211.7 100.4 212.2 114.3L197.8 114.3C198.4 102.1 198.7 88.8 198.7 74.4C198.7 60.1 198.4 48 197.8 38L215.2 38C215.2 40 220 48.3 229.7 62.8C239.9 78.1 245.8 88.5 247.4 94L248.2 94C247.3 85.3 246.8 77.5 246.8 70.5C246.8 60 246.6 49.1 246 38L260.7 38C260.1 47.7 259.8 59.8 259.8 74.4C259.8 89 260.1 102.3 260.7 114.3ZM319 101.4L318.5 114.3L268.7 114.3C269.2 102.5 269.4 89.2 269.4 74.4C269.4 60.1 269.2 48 268.7 38L316.2 38L315.6 50.8C303.9 50.2 293.2 49.9 283.7 49.9C284.1 55.3 284.3 61.7 284.3 69.1C292.5 69.1 301.2 68.9 310.5 68.4L310.5 80.7C301.4 80.3 292.6 80.1 284.3 80.1C284.3 88 284.5 95.4 284.8 102.4C295.5 102.4 306.9 102 319 101.4ZM343.6 114.3L327 114.3C327.5 102.1 327.8 88.8 327.8 74.4C327.8 60.1 327.5 48 327 38L343.6 38C343.1 47.8 342.8 59.9 342.8 74.4C342.8 89.1 343.1 102.4 343.6 114.3ZM416 73.5C416 84.6 412.5 94.3 405.4 102.5C398.3 110.8 388.3 115 375.5 115C369.7 115 361.7 114.7 351.6 114.3C352.1 102.5 352.3 89.2 352.3 74.4C352.3 60.1 352.1 48 351.6 38L361.8 38C363.5 38 366 37.9 369.3 37.8C372.6 37.7 374.8 37.6 375.8 37.6C389.9 37.6 400.2 41.1 406.5 48.2C412.9 55.2 416 63.6 416 73.5ZM400 76C400 68.5 397.8 62.2 393.5 57C389.1 51.9 382.4 49.3 373.4 49.3C371.7 49.3 369.4 49.5 366.5 49.9C366.9 57.7 367.1 65.8 367.1 74.4C367.1 83.7 367.3 92.9 367.7 102.1C370.2 102.6 372.8 102.9 375.3 102.9C383.7 102.9 389.9 100.3 394 95.1C398 89.9 400 83.5 400 76ZM474.4 101.4L473.9 114.3L424 114.3C424.5 102.5 424.8 89.2 424.8 74.4C424.8 60.1 424.5 48 424 38L471.6 38L471 50.8C459.2 50.2 448.6 49.9 439.1 49.9C439.5 55.3 439.7 61.7 439.7 69.1C447.8 69.1 456.6 68.9 465.9 68.4L465.9 80.7C456.7 80.3 448 80.1 439.7 80.1C439.7 88 439.8 95.4 440.1 102.4C450.8 102.4 462.2 102 474.4 101.4ZM544.1 114.3L526.8 114.3C522.2 100.4 518.8 91.9 516.3 88.7C513.9 85.4 510 83.8 504.6 83.8C502.4 83.8 500.2 83.8 498.1 83.8C498.1 93.9 498.3 104 498.6 114.3L482.4 114.3C482.9 102.5 483.1 89.2 483.1 74.4C483.1 60.1 482.9 48 482.4 38L492.5 38C493.7 38 496.1 37.9 499.8 37.8C503.6 37.7 507 37.6 510.2 37.6C528.1 37.6 537.1 43.8 537.1 56C537.1 65.7 532 72.5 521.7 76.3L521.7 77.2C525.7 78.3 529.1 81.4 532.1 86.5C535.1 91.5 539.1 100.8 544.1 114.3ZM522.1 60.4C522.1 52.6 517.1 48.7 507.1 48.7C503.5 48.7 500.2 49 497.4 49.5C497.8 55.6 498.1 63.5 498.1 73.2C500.2 73.3 502 73.3 503.5 73.3C515.9 73.3 522.1 69 522.1 60.4ZM602.4 101.4L602 114.3L552.1 114.3C552.6 102.5 552.9 89.2 552.9 74.4C552.9 60.1 552.6 48 552.1 38L599.7 38L599.1 50.8C587.3 50.2 576.7 49.9 567.2 49.9C567.6 55.3 567.8 61.7 567.8 69.1C575.9 69.1 584.7 68.9 594 68.4L594 80.7C584.8 80.3 576.1 80.1 567.8 80.1C567.8 88 567.9 95.4 568.2 102.4C578.9 102.4 590.3 102 602.4 101.4ZM627 114.3L610.4 114.3C611 102.1 611.2 88.8 611.2 74.4C611.2 60.1 611 48 610.4 38L627 38C626.5 47.8 626.3 59.9 626.3 74.4C626.3 89.1 626.5 102.4 627 114.3Z"/>
+          </g>
+        </defs>
+        <g fill="#8d969a"><rect x="50" y="36" width="505" height="6"/><rect x="50" y="102" width="505" height="6"/></g>
+        <use class="glow" href="#word" fill="#ffc565" stroke="#ffc565" stroke-width="12"/>
+        <use href="#word" x="9" y="11" fill="#000" opacity=".38"/>
+        <use href="#word" x="4" y="5" fill="#4d565a"/><use href="#word" x="2.5" y="3" fill="#687276"/>
+        <use href="#word" fill="url(#st)"/>
+      </svg>
+        </div>
+        <div class="canopy">
+          <div class="wrap">
+            <div>
+              <h1><span class="vh">Haarschneiderei: </span>Dein Friseur am Markt in Düren</h1>
+              <p class="status" data-status>Mo–Fr 8:30–19:00, Sa 8:30–17:00 Uhr</p>
+              <button class="nextfree" type="button" id="nextfree" hidden></button>
+            </div>
+            <div class="actions">
+              <a class="btn btn-tape" href="#termin">Termin anfragen</a>
+              <a class="btn btn-line" href="tel:+4924215516557">Anrufen</a>
+            </div>
+          </div>
+        </div>
+        <div class="shop">
+          <div class="wall"><div class="pole" aria-hidden="true"><i></i><b></b><i></i></div></div>
+          <div class="pane"><img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TS8HGLhOxj-2NiecGq-veJaLuluXVrYR-kd82dp9pkXrMYlyniNkblRlskpcz5aTu6x2Uvg4oi7yMFUSh046WqZuLS6Zt47gZ25recDtt9ALDZGovVECfyD1vHUr1tPtPqQTmS3Q=w1200-h900-k-no-pi5-ya135-ro0-fo55" alt="Wartebereich mit Ledersofa und Blick auf den Markt"></div>
+          <div class="door" id="door" aria-hidden="true">
+            <div class="leaf l"><span>HAAR</span></div><div class="leaf r"><span>SCHNEIDEREI</span></div>
+          </div>
+          <div class="pane hands"><img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TJS0JjFgloe5dk0rz4mUmJkgPVTo56t53vqGH2PTqqRlM-6EpmlJoQj8BaOc-j54R6GhHQvlb3japI7iCTY-Uqzu3q8RaaFSDg0lcsbaffjMABx-uufDmyjgmNOSe5rVpqJa06=w1400" alt="Hände mit Schere und Kamm beim Haarschnitt"></div>
+          <div class="wall"><div class="pole" aria-hidden="true"><i></i><b></b><i></i></div></div>
+        </div>
+      </div>
+      <div class="enter" id="enter" aria-hidden="true"><i></i>Scroll dich rein</div>
+    </div>
+  </div>
+
+  <div class="cut" aria-hidden="true"><svg viewBox="0 0 66 48"><g class="a"><circle cx="11" cy="37" r="8"/><path d="M17 32 62 13"/></g><g class="b"><circle cx="11" cy="11" r="8"/><path d="M17 16 62 35"/></g></svg></div>
+
+  <section class="plan dark" id="planer">
+    <div class="wrap">
+      <h2>Zeig uns, wie kurz kurz ist.</h2>
+      <p class="lead">„Nur die Spitzen“ heißt für jeden etwas anderes. Stell oben, Seiten und Bart genau so ein, wie du sie haben willst. Gefällt dir das Ergebnis im Spiegel, kommt der Schnitt mit auf deinen Maßzettel.</p>
+      <div class="plan-grid">
+        <div class="mirbox">
+          <div class="mirror"><div class="glass" id="glass"><canvas id="head3d" role="img" aria-label="Vorschau deines Schnitts, zum Drehen ziehen"></canvas><p class="wait" id="wait">Der Spiegel wird vorbereitet …</p></div></div>
+          <div class="turns" id="turns"><button type="button" data-a="0">Vorn</button><button type="button" data-a="1.45">Seite</button><button type="button" data-a="3.14159">Hinten</button></div>
+          <small class="credit">3D-Kopf: „Infinite“ von <a href="https://www.ir-ltd.net/" target="_blank" rel="noopener">Lee Perry-Smith</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, Haare ergänzt</small>
+        </div>
+        <div class="ctrl" id="ctrl">
+          <div><span class="lab" id="preL">Schnell starten</span><div class="opts" id="presets" role="group" aria-labelledby="preL"></div></div>
+          <div class="sl"><label for="oben">Oben</label><output id="obenO" for="oben"></output><input type="range" id="oben" min="0" max="18" step="0.5" value="10"></div>
+          <div class="sl"><label for="seiten">Seiten</label><output id="seitenO" for="seiten"></output><input type="range" id="seiten" min="0" max="60" step="1" value="0"></div>
+          <div class="sl"><label for="bart">Bart</label><output id="bartO" for="bart"></output><input type="range" id="bart" min="0" max="40" step="1" value="5"></div>
+          <fieldset><legend>Richtung</legend><div class="opts"><label><input type="radio" name="stil" id="stil0" value="zur Seite" checked><span>Zur Seite</span></label><label><input type="radio" name="stil" id="stil1" value="nach oben"><span>Nach oben</span></label><label><input type="radio" name="stil" id="stil2" value="nach vorn"><span>Nach vorn</span></label></div></fieldset>
+          <fieldset><legend>Fade</legend><div class="opts"><label><input type="radio" name="fade" id="fade0" value="ohne Fade"><span>Ohne</span></label><label><input type="radio" name="fade" id="fade1" value="Low Fade"><span>Low Fade</span></label><label><input type="radio" name="fade" id="fade2" value="Mid Fade" checked><span>Mid Fade</span></label><label><input type="radio" name="fade" id="fade3" value="High Fade"><span>High Fade</span></label></div><p class="fadehint" id="fadeH"></p></fieldset>
+          <fieldset><legend>Haarfarbe</legend><div class="opts cols"><label><input type="radio" name="farbe" id="farbe0" value="Schwarz" data-c="#120f0d"><span style="--c:#1d1815"><b class="vh">Schwarz</b></span></label><label><input type="radio" name="farbe" id="farbe1" value="Braun" data-c="#2e2017" checked><span style="--c:#4a3222"><b class="vh">Braun</b></span></label><label><input type="radio" name="farbe" id="farbe2" value="Dunkelblond" data-c="#4d3824"><span style="--c:#80603f"><b class="vh">Dunkelblond</b></span></label><label><input type="radio" name="farbe" id="farbe3" value="Blond" data-c="#6a5138"><span style="--c:#c2a274"><b class="vh">Blond</b></span></label><label><input type="radio" name="farbe" id="farbe4" value="Rot" data-c="#4a2414"><span style="--c:#8a3d1e"><b class="vh">Rot</b></span></label><label><input type="radio" name="farbe" id="farbe5" value="Grau" data-c="#5f605f"><span style="--c:#a2a4a3"><b class="vh">Grau</b></span></label></div></fieldset>
+          <button class="btn btn-tape" type="button" id="take">Diesen Schnitt anfragen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="dark">
+    <div class="rule" aria-hidden="true"><span style="left:0px">0</span><span style="left:100px">10</span><span style="left:200px">20</span><span style="left:300px">30</span><span style="left:400px">40</span><span style="left:500px">50</span><span style="left:600px">60</span><span style="left:700px">70</span><span style="left:800px">80</span><span style="left:900px">90</span><span style="left:1000px">100</span><span style="left:1100px">110</span><span style="left:1200px">120</span><span style="left:1300px">130</span><span style="left:1400px">140</span><span style="left:1500px">150</span><span style="left:1600px">160</span><span style="left:1700px">170</span><span style="left:1800px">180</span><span style="left:1900px">190</span><span style="left:2000px">200</span><span style="left:2100px">210</span><span style="left:2200px">220</span><span style="left:2300px">230</span><span style="left:2400px">240</span><span style="left:2500px">250</span><span style="left:2600px">260</span><span style="left:2700px">270</span><span style="left:2800px">280</span><span style="left:2900px">290</span></div>
+    <div class="wrap">
+      <h2>Einmal Maß nehmen, bitte.</h2>
+      <p class="lead">Füll deinen Maßzettel aus und schieb das Maßband auf deine Wunschzeit. Wir melden uns und bestätigen den Termin.</p>
+      <div class="mz-grid">
+        <div class="slip">
+          <form id="mz">
+            <div class="wish" id="wish" hidden><img id="wishP" alt="" referrerpolicy="no-referrer" hidden><span><b>Dein Schnitt:</b> <span id="wishT"></span></span><button type="button" id="wishX">Entfernen</button></div>
+            <fieldset><legend>Für wen?</legend><div class="opts">
+              <label><input type="radio" name="wer" id="wer1" value="Herren" checked><span>Herren</span></label>
+              <label><input type="radio" name="wer" id="wer2" value="Damen"><span>Damen</span></label>
+              <label><input type="radio" name="wer" id="wer3" value="Kinder"><span>Kinder</span></label>
+            </div></fieldset>
+            <fieldset><legend>Was darf es sein?</legend><div class="opts">
+              <label><input type="radio" name="was" id="was1" value="Schnitt" checked><span>Schnitt</span></label>
+              <label data-bart><input type="radio" name="was" id="was5" value="Bart"><span>Bart</span></label>
+              <label data-bart><input type="radio" name="was" id="was6" value="Schnitt mit Bart"><span>Schnitt mit Bart</span></label>
+              <label><input type="radio" name="was" id="was2" value="Waschen und Schnitt"><span>Waschen und Schnitt</span></label>
+              <label><input type="radio" name="was" id="was3" value="Styling"><span>Styling</span></label>
+              <label><input type="radio" name="was" id="was4" value="Erst beraten lassen"><span>Erst beraten lassen</span></label>
+            </div></fieldset>
+            <fieldset><legend>An welchem Tag?</legend><div class="opts days" id="days"></div></fieldset>
+            <div>
+              <div class="time-head"><label class="lab" for="zeit">Um wie viel Uhr?</label><output id="zeitOut" for="zeit">10:00</output></div>
+              <div class="tape"><div id="ticks" aria-hidden="true"></div><input type="range" id="zeit" step="30"></div>
+              <p class="hint" id="zeitH" aria-live="polite">Schraffierte Zeiten sind belegt.</p>
+            </div>
+            <div class="two">
+              <div><label class="lab" for="name">Name</label><input id="name" autocomplete="name" required></div>
+              <div><label class="lab" for="fon">Telefon</label><input id="fon" type="tel" autocomplete="tel" required></div>
+            </div>
+            <button class="btn btn-green">Termin anfragen</button>
+          </form>
+          <div class="done" id="done" tabindex="-1" hidden>
+            <h3>Dein Maßzettel</h3>
+            <p class="state" id="state" role="status"></p>
+            <dl id="sum"></dl>
+            <p class="note">Demo: Die Anfrage liegt nur auf diesem Gerät, im <a href="termine.html" target="_blank">Kalender des Salons</a>.</p>
+            <div class="btns"><button class="btn btn-green" type="button" id="ics">In meinen Kalender</button><button class="btn btn-plain btn-line" type="button" id="again">Neue Anfrage</button></div>
+          </div>
+        </div>
+        <div class="tagbox" id="preise"><aside class="prices">
+          <h3>Preise</h3>
+          <!-- ANPASSEN: echte Preise und Leistungen vom Inhaber eintragen, dann das ::before bei .prices td löschen -->
+          <table>
+            <tr><th scope="row">Herrenschnitt</th><td>€</td></tr>
+            <tr><th scope="row">Damenschnitt</th><td>€</td></tr>
+            <tr><th scope="row">Kinderschnitt</th><td>€</td></tr>
+            <tr><th scope="row">Bart</th><td>€</td></tr>
+            <tr><th scope="row">Schnitt mit Bart</th><td>€</td></tr>
+            <tr><th scope="row">Waschen und Schnitt</th><td>€</td></tr>
+            <tr><th scope="row">Styling</th><td>€</td></tr>
+          </table>
+          <p>Hier kommen eure echten Preise hin. In Google-Rezensionen geben Gäste 1–20 € pro Besuch an.</p>
+        </aside></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="craft" id="handwerk">
+    <div class="wrap">
+      <figure><img referrerpolicy="no-referrer" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SGCTQivdZJxnaf5zVkgc_8tm1mtFKyTmdp3H1iUU5WLphEQLTRu2Dh_LZcOyV4J_BNW-KgGnmvmkoFfVLJJeaNyNObAOPX6N2b_hj7VeDw8JnNGQN_Cuz9GuWjOVKyobpO7s87=w900-h1200-k-no-pi18-ya256-ro0-fo50" alt="Friseurplatz: Ein alter Nähmaschinentisch steht unter einem großen Spiegel"></figure>
+      <div>
+        <h2>Hier sitzt du am Nähmaschinentisch.</h2>
+        <p>Schau mal unter den Spiegel: Unsere Tische stehen auf gusseisernen Gestellen alter Nähmaschinen. In einer Schneiderei gehört sich das so.</p>
+        <p>Geschnitten wird wie beim Maßanzug. Erst hinschauen, dann absprechen, dann die Schere ansetzen.</p>
+        <ul class="facts">
+          <li><b>Sauber geschnitten</b><span>Präzise Arbeit loben Gäste in ihren Google-Rezensionen.</span></li>
+          <li><b>Zügig, aber ohne Hetze</b><span>Auch wenn es kurz vor knapp ist, bleibt Zeit für deinen Schnitt.</span></li>
+          <li><b>Mitten am Markt</b><span>Nach dem Einkauf oder in der Mittagspause, montags bis samstags.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour dark" id="rundgang">
+    <div class="wrap tour-top">
+      <div><h2>Komm rein, schau dich um.</h2><p class="lead">Zieh das Bild mit Finger oder Maus in jede Richtung.</p></div>
+      <div class="spots" id="spots" hidden><button type="button" data-u="0.23" data-src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SGCTQivdZJxnaf5zVkgc_8tm1mtFKyTmdp3H1iUU5WLphEQLTRu2Dh_LZcOyV4J_BNW-KgGnmvmkoFfVLJJeaNyNObAOPX6N2b_hj7VeDw8JnNGQN_Cuz9GuWjOVKyobpO7s87" aria-pressed="true">Friseurplätze</button><button type="button" data-u="0.89" data-src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TS8HGLhOxj-2NiecGq-veJaLuluXVrYR-kd82dp9pkXrMYlyniNkblRlskpcz5aTu6x2Uvg4oi7yMFUSh046WqZuLS6Zt47gZ25recDtt9ALDZGovVECfyD1vHUr1tPtPqQTmS3Q" aria-pressed="false">Wartebereich</button><button type="button" data-u="0.49" data-src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RVOnEGxEy2wD_GH8jUU1zOetCQ5Z1U2ydoR8GKJgQOhkpZQfZy-V2s52RCE8Mf-w52ngo9HihbvqfWjv6t5z6BzrcsRMtTSroeUO1aQ_0wDfXWkESmoj6YzXb0g5Nmgj1Dgt1p" aria-pressed="false">Empfang</button></div>
+    </div>
+    <div class="view" id="view">
+      <img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SGCTQivdZJxnaf5zVkgc_8tm1mtFKyTmdp3H1iUU5WLphEQLTRu2Dh_LZcOyV4J_BNW-KgGnmvmkoFfVLJJeaNyNObAOPX6N2b_hj7VeDw8JnNGQN_Cuz9GuWjOVKyobpO7s87=w1600-h1000-k-no-pi8-ya250-ro0-fo75">
+      <canvas id="pano" tabindex="0" role="img" aria-label="360-Grad-Ansicht des Salons, mit den Pfeiltasten drehen"></canvas>
+      <div class="start" id="start360"><button class="btn btn-tape" type="button">360°-Rundgang starten</button><small>Aufnahmen von Oktober 2019. Auf der fertigen Website zeigen wir den Salon von heute.</small></div>
+      <span class="cap" id="cap" hidden>Aufnahme: Oktober 2019</span>
+    </div>
+  </section>
+
+  <section class="voices dark">
+    <div class="wrap">
+      <div>
+        <h2 class="vh">Was Gäste sagen</h2>
+        <blockquote>„Ich komme seit 7 Jahren nun immer hierher und bin noch NIE enttäuscht worden!“<cite>David F., Rezension bei Google, 2026</cite></blockquote>
+      </div>
+      <div class="score">
+        <strong>4,6</strong> von 5 Sternen bei Google
+        <div class="bar"><i></i></div>
+        <p>47 von 56 Rezensionen haben volle fünf Sterne.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Haarschneiderei+Markt+12+D%C3%BCren" target="_blank" rel="noopener">Alle Rezensionen lesen</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="anfahrt">
+    <div class="wrap">
+      <div class="find">
+        <figure><img referrerpolicy="no-referrer" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TlE8P76ZweCI8MFrnB5sS8zkhJVs7wbQMlb926zH8SxWJ8ZSCUMu3c6z6nxhcXJmjgKonX8wTYhicMsZQHezhvAblGE34kzviYbXlrZRAP-DeH9Ai3odzElaFky8aAMFY_TUjuAs6xZVfN=w1400" alt="Eingang der Haarschneiderei mit Stahlschrift, gelben und grünen Kacheln und zwei Barber-Poles"></figure>
+        <div>
+          <h2>Gelbe Kacheln, zwei Barber-Poles.</h2>
+          <address>Markt 12, 52349 Düren<br><a href="tel:+4924215516557">02421 5516557</a></address>
+          <p class="status" data-status>Mo–Fr 8:30–19:00, Sa 8:30–17:00 Uhr</p>
+          <ul class="hours">
+            <li data-day="1"><span>Montag</span><span>8:30–19:00</span></li>
+            <li data-day="2"><span>Dienstag</span><span>8:30–19:00</span></li>
+            <li data-day="3"><span>Mittwoch</span><span>8:30–19:00</span></li>
+            <li data-day="4"><span>Donnerstag</span><span>8:30–19:00</span></li>
+            <li data-day="5"><span>Freitag</span><span>8:30–19:00</span></li>
+            <li data-day="6"><span>Samstag</span><span>8:30–17:00</span></li>
+            <li data-day="0"><span>Sonntag</span><span>geschlossen</span></li>
+          </ul>
+          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Haarschneiderei+Markt+12+52349+D%C3%BCren" target="_blank" rel="noopener">Route planen</a>
+        </div>
+      </div>
+      <!-- Karte wird erst nach Klick von Google geladen (DSGVO) -->
+      <div class="map" id="map"><div>
+        <button class="btn btn-green" type="button" id="mapLoad">Karte anzeigen</button>
+        <small>Dabei wird Google Maps geladen und deine IP-Adresse an Google übertragen.</small>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <span>© 2026 Haarschneiderei Düren. Design-Entwurf von <a href="https://nextdoorweb.de" target="_blank" rel="noopener">NextDoorWeb</a>, nicht die offizielle Website des Salons.</span>
+    <nav aria-label="Rechtliches"><a href="https://nextdoorweb.de/impressum.html" target="_blank" rel="noopener">Impressum</a><a href="https://nextdoorweb.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<div class="bar-m dark"><a class="btn btn-tape" href="#termin">Termin</a><a class="btn btn-line" href="tel:+4924215516557">Anrufen</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="kopf3d.js"></script>
+<script src="termine.js"></script>
+<script>
+(function(){
+  var OPEN=HS.OPEN,DAYS=HS.DAYS;
+  var $=function(id){return document.getElementById(id)};
+  var fmt=HS.fmt;
+  function mins(d){return d.getHours()*60+d.getMinutes()}
+
+  function statusText(now){
+    var d=now.getDay(),t=mins(now),o=OPEN[d];
+    if(o&&t>=o[0]&&t<o[1])return[true,'Jetzt geöffnet, bis '+fmt(o[1])+' Uhr'];
+    if(o&&t<o[0])return[false,'Öffnet heute um '+fmt(o[0])+' Uhr'];
+    for(var k=1;k<8;k++){var n=(d+k)%7;if(OPEN[n])return[false,'Geschlossen, öffnet '+(k===1?'morgen':DAYS[n])+' um '+fmt(OPEN[n][0])+' Uhr']}
+  }
+  function paint(){
+    var now=new Date(),s=statusText(now);
+    document.querySelectorAll('[data-status]').forEach(function(e){e.classList.toggle('open',s[0]);e.textContent=s[1]});
+    document.querySelectorAll('.hours li').forEach(function(l){l.classList.toggle('today',+l.dataset.day===now.getDay())});
+  }
+  paint();setInterval(paint,60000);
+
+  /* Termine: Tage und freie Zeiten kommen aus termine.js, derselben Quelle wie der Salon-Kalender */
+  var list=[],now=new Date(),zeit=$('zeit'),prev=600,wunsch='',foto='',mine=null;
+  for(var i=0;list.length<6;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),o=OPEN[d.getDay()];
+    if(!o)continue;
+    var first=i?o[0]:Math.max(o[0],Math.ceil((mins(now)+30)/30)*30);
+    if(first>o[1]-60)continue;
+    list.push({date:HS.ymd(d),first:first,close:o[1],long:DAYS[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'.',top:i===0?'Heute':i===1?'Morgen':DAYS[d.getDay()].slice(0,2),sub:d.getDate()+'.'+(d.getMonth()+1)+'.'});
+  }
+  $('days').innerHTML=list.map(function(x,n){return'<label><input type="radio" name="tag" id="tag'+n+'" value="'+n+'"'+(n?'':' checked')+'><span>'+x.top+'<small>'+x.sub+'</small></span></label>'}).join('');
+  function val(n){return document.querySelector('[name='+n+']:checked').value}
+  function dayNow(){return list[+val('tag')]}
+  function dur(){return HS.DUR[val('was')]}
+  function free(x,m,du){return m>=x.first&&m+du<=x.close&&HS.chair(x.date,m,du)>=0}
+  /* nächste freie Zeit, zuerst in Schieberichtung */
+  function snap(x,m,dir){for(var k=0;k<24;k++){if(free(x,m+dir*k*30,dur()))return m+dir*k*30}for(k=1;k<24;k++){if(free(x,m-dir*k*30,dur()))return m-dir*k*30}return null}
+  function setTime(m){
+    var ok=m!=null;if(ok){zeit.value=m;prev=m}
+    $('zeitOut').textContent=ok?fmt(m):'belegt';zeit.setAttribute('aria-valuetext',ok?fmt(m)+' Uhr':'alles belegt');
+    $('zeitH').textContent=ok?'Schraffierte Zeiten sind belegt.':'An diesem Tag ist nichts mehr frei. Wähle einen anderen Tag.';
+    zeit.disabled=!ok;document.querySelector('#mz .btn-green').disabled=!ok;
+  }
+  function tape(){
+    var x=dayNow(),last=x.close-dur(),span=last-x.first,h='';
+    zeit.min=x.first;zeit.max=last;
+    for(var m=x.first;m<=last;m+=30){
+      var p=span?(m-x.first)/span:0;
+      if(!free(x,m,dur()))h+='<span class="busy" style="--p:'+p+';--w:'+(span?30/span:1)+'"></span>';
+      h+='<span class="tick'+(m%60?'':' h')+'" style="--p:'+p+'">'+(m%60?'':'<em>'+m/60+'</em>')+'</span>';
+    }
+    $('ticks').innerHTML=h;setTime(snap(x,Math.min(last,Math.max(x.first,prev)),1));
+  }
+  zeit.addEventListener('input',function(){var v=+zeit.value;if(v!==prev)setTime(snap(dayNow(),v,v<prev?-1:1))});
+  $('days').addEventListener('change',tape);
+  /* Für Kinder gibt es keine Bart-Leistungen */
+  function bartOpts(){var k=val('wer')==='Kinder';document.querySelectorAll('[data-bart]').forEach(function(l){l.hidden=k});if(k&&/Bart/.test(val('was'))){$('was1').checked=true;tape()}}
+  document.querySelectorAll('[name=wer]').forEach(function(e){e.addEventListener('change',bartOpts)});
+  document.querySelectorAll('[name=was]').forEach(function(e){e.addEventListener('change',tape)});
+
+  /* Nächster freier Termin */
+  var nf=null;
+  function nextFree(){
+    nf=null;
+    list.some(function(x,n){for(var m=x.first;m<=x.close-30;m+=30)if(free(x,m,30)){nf={n:n,m:m};return true}});
+    $('nextfree').hidden=!nf;
+    if(nf)$('nextfree').innerHTML='Nächster freier Termin: <b>'+(list[nf.n].top.length>2?list[nf.n].top:list[nf.n].long)+' um '+fmt(nf.m)+' Uhr</b>';
+  }
+  $('nextfree').addEventListener('click',function(){
+    $('was1').checked=true;$('tag'+nf.n).checked=true;prev=nf.m;tape();newForm();$('termin').scrollIntoView();
+  });
+  tape();nextFree();
+
+  function newForm(){$('done').hidden=true;$('mz').hidden=false}
+  function showState(){
+    if(!mine)return;
+    var c=HS.get(mine),s=$('state'),k=c?c.status:'weg';
+    s.className='state'+(k==='ok'?' ok':k==='weg'?' no':'');
+    s.textContent=k==='ok'?'Bestätigt. Bis '+(c.date===HS.ymd(new Date())?'gleich':'dann')+'!':k==='weg'?'Das klappt leider nicht. Such dir bitte eine andere Zeit aus.':'Angefragt. Der Salon bestätigt gleich.';
+  }
+  HS.onChange(function(){showState();nextFree();if(!$('mz').hidden)tape()});
+
+  function setWish(s,f){wunsch=s;foto=f||'';$('wishP').hidden=!foto;if(foto)$('wishP').src=foto;$('wish').hidden=!s;$('wishT').textContent=s}
+  document.addEventListener('wunsch',function(e){
+    var w=e.detail;setWish(w.text,w.foto);
+    $(w.wer==='Damen'?'wer2':'wer1').checked=true;bartOpts();
+    if(w.bart)$('was6').checked=true;else if(/Bart/.test(val('was')))$('was1').checked=true;
+    tape();newForm();$('termin').scrollIntoView();
+  });
+  $('wishX').addEventListener('click',function(){setWish('')});
+
+  $('mz').addEventListener('submit',function(e){
+    e.preventDefault();
+    var x=dayNow(),m=+zeit.value,du=dur(),ch=HS.chair(x.date,m,du);
+    if(ch<0){tape();return}
+    var a=HS.add({date:x.date,start:m,dur:du,chair:ch,wer:val('wer'),was:val('was'),name:$('name').value.trim(),fon:$('fon').value,wunsch:wunsch,foto:foto,status:'neu',src:'Website'}),dl=$('sum');
+    mine=a.id;dl.textContent='';
+    [['Für',a.wer],['Leistung',a.was],['Wann',x.long+' um '+fmt(m)+' Uhr'],['Wunsch',wunsch],['Name',a.name],['Telefon',a.fon]].forEach(function(r){
+      if(!r[1])return;var q=document.createElement('dt'),w=document.createElement('dd');q.textContent=r[0];w.textContent=r[1];dl.append(q,w)});
+    showState();$('mz').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('termin').scrollIntoView();
+  });
+  $('again').addEventListener('click',function(){mine=null;setWish('');newForm();tape()});
+  $('ics').addEventListener('click',function(){
+    var c=HS.get(mine);if(!c)return;
+    function st(m){return c.date.replace(/-/g,'')+'T'+String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')+'00'}
+    var s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Haarschneiderei//Demo//DE','BEGIN:VEVENT','UID:'+c.id+'@haarschneiderei-demo','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+st(c.start),'DTEND:'+st(c.start+c.dur),'SUMMARY:Friseurtermin Haarschneiderei','LOCATION:Markt 12\\, 52349 Düren','DESCRIPTION:'+(c.was+(c.wunsch?': '+c.wunsch:'')).replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));l.download='friseurtermin.ics';l.click();setTimeout(function(){URL.revokeObjectURL(l.href)},5000);
+  });
+
+  /* Licht: von 17 bis 8 Uhr automatisch an */
+  function light(on){document.body.classList.toggle('night',on);$('light').setAttribute('aria-pressed',on)}
+  light(now.getHours()>=17||now.getHours()<8);
+  $('light').addEventListener('click',function(){light(!document.body.classList.contains('night'))});
+
+  /* Schere */
+  var cut=document.querySelector('.cut');
+  function snip(){
+    var r=cut.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.97-r.top)/(innerHeight*.8)));
+    cut.style.setProperty('--x',(.06+p*.94).toFixed(4));cut.style.setProperty('--o',(3+13*Math.abs(Math.sin(p*26))).toFixed(1)+'deg');
+  }
+  addEventListener('scroll',snip,{passive:true});addEventListener('resize',snip);snip();
+
+  $('mapLoad').addEventListener('click',function(){
+    $('map').innerHTML='<iframe title="Karte: Haarschneiderei, Markt 12, Düren" src="https://www.google.com/maps?q=Haarschneiderei,+Markt+12,+52349+D%C3%BCren&z=17&output=embed"></iframe>';
+  });
+  var bar=document.querySelector('.bar-m');
+  function sc(){bar.classList.toggle('on',scrollY>innerHeight*.9)}
+  addEventListener('scroll',sc,{passive:true});sc();
+})();
+
+/* ===== Schnitt-Planer: Regler steuern den 3D-Kopf aus kopf3d.js ===== */
+(function(){
+  var $=function(i){return document.getElementById(i)},K=null,cv=$('head3d');
+  /* Name, oben (cm), Seiten (mm), Bart (mm), Richtung, Übergang */
+  var PRE=[['Buzz Cut',.5,3,0,1,1],['Crop',3,3,3,2,3],['Undercut',10,0,5,0,0],['Quiff',7,3,8,1,2],['Klassisch',5,12,0,0,0],['Vollbart',6,3,30,1,2]];
+  function v(n){return document.querySelector('[name='+n+']:checked').value}
+  function num(x){return String(x).replace('.',',')}
+  function read(){return{oben:+$('oben').value,seiten:+$('seiten').value,bart:+$('bart').value,fade:[0,1,2,3].filter(function(i){return $('fade'+i).checked})[0],stil:$('stil0').checked?0:$('stil1').checked?1:2,farbe:document.querySelector('[name=farbe]:checked').dataset.c}}
+  function update(){
+    $('obenO').textContent=num($('oben').value)+' cm';$('seitenO').textContent=$('seiten').value+' mm';$('bartO').textContent=+$('bart').value?$('bart').value+' mm':'ohne';
+    $('fadeH').textContent=$('fade0').checked?'Die Seiten sind überall gleich lang.':'Unten auf Haut rasiert, nach oben stufenlos länger. Am besten siehst du das von der Seite.';
+    if(K)K.update();
+  }
+  PRE.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',function(){$('oben').value=p[1];$('seiten').value=p[2];$('bart').value=p[3];$('stil'+p[4]).checked=true;$('fade'+p[5]).checked=true;update()});$('presets').append(b)});
+  $('ctrl').addEventListener('input',update);update();
+  /* Wer einen Fade wählt, sieht ihn gleich von schräg seitlich */
+  document.querySelectorAll('[name=fade]').forEach(function(e){e.addEventListener('change',function(){if(K)K.turn(e.id==='fade0'?.25:1.05)})});
+  $('take').addEventListener('click',function(){
+    var s=read(),x='oben '+num(s.oben)+' cm, Seiten '+s.seiten+' mm, '+(s.bart?'Bart '+s.bart+' mm':'ohne Bart')+', '+v('fade')+', '+v('stil')+' gestylt, Haarfarbe '+v('farbe');
+    document.dispatchEvent(new CustomEvent('wunsch',{detail:{text:x,bart:s.bart>0,wer:'Herren',foto:K?K.snap(220):''}}));
+  });
+  function load(){
+    Kopf3D(cv,{read:read,yaw:.55,small:matchMedia('(max-width:860px)').matches||navigator.maxTouchPoints>1}).then(function(k){
+      K=k;$('wait').hidden=true;k.update();var last=null;
+      cv.addEventListener('pointerdown',function(e){last=e.clientX;cv.setPointerCapture(e.pointerId)});
+      cv.addEventListener('pointermove',function(e){if(last===null)return;k.drag(e.clientX-last);last=e.clientX});
+      ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){last=null})});
+      $('turns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)k.turn(+b.dataset.a)});
+    }).catch(function(e){console.warn('3D-Kopf nicht verfügbar:',e);$('wait').textContent='Die Vorschau konnte nicht geladen werden. Deine Einstellungen kannst du trotzdem anfragen.'});
+  }
+  if('IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){io.disconnect();load()}},{rootMargin:'1500px'});io.observe(cv)}else load();
+})();
+
+/* ===== Panorama-Zeichner (WebGL, ohne Bibliothek) für Einstieg und Rundgang ===== */
+function panoGL(cv){
+  var gl=cv.getContext('webgl',{antialias:false});if(!gl)return null;
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+  var pr=gl.createProgram(),U={};
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D t;uniform float yaw,pitch,f,a,oy;void main(){vec3 d=normalize(vec3(v.x*f*a,(v.y-oy)*f,1.));float c=cos(pitch),s=sin(pitch);d=vec3(d.x,d.y*c+d.z*s,d.z*c-d.y*s);gl_FragColor=texture2D(t,vec2(fract(yaw+atan(d.x,d.z)/6.2831853),.5-asin(clamp(d.y,-1.,1.))/3.1415927));}'));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  ['yaw','pitch','f','a','oy'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+  return{
+    tex:function(im){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+      [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,p[0],p[1])});return t},
+    bind:function(t){gl.bindTexture(gl.TEXTURE_2D,t)},
+    draw:function(yaw,pitch,f,oy){
+      var d=Math.min(devicePixelRatio||1,1.75),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+      if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+      gl.viewport(0,0,w,h);gl.uniform1f(U.yaw,yaw);gl.uniform1f(U.pitch,pitch);gl.uniform1f(U.f,f);gl.uniform1f(U.a,w/h);gl.uniform1f(U.oy,oy||0);gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+  };
+}
+
+/* ===== Einstieg: Scrollen = auf die Tür zugehen und eintreten ===== */
+(function(){
+  var $=function(i){return document.getElementById(i)},scene=$('scene'),stage=scene.firstElementChild,front=$('front'),door=$('door'),cv=$('walk'),lv=door.children;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,G=null,ok=false,p=0,raf=0,m={};
+  function cl(x){return Math.max(0,Math.min(1,x))}
+  function ease(x){x=cl(x);return x*x*(3-2*x)}
+  function measure(){
+    var y=0,x=0,e=door;while(e&&e!==stage){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}
+    m={W:stage.clientWidth,H:stage.clientHeight,cx:x+door.offsetWidth/2,cy:y+door.offsetHeight/2,w:door.offsetWidth-20,h:door.offsetHeight-12};
+    m.S=Math.max(m.W/m.w,m.H/m.h)*1.12;front.style.transformOrigin=m.cx+'px '+m.cy+'px';
+  }
+  function target(){return reduce?0:cl((64-scene.getBoundingClientRect().top)/(scene.offsetHeight-stage.offsetHeight))}
+  function paint(){
+    var op=reduce?.55:ease((p-.03)/.26),q=ease((p-.06)/.48),s=1/(1-q*(1-1/m.S)),k=(s-1)/(m.S-1||1);
+    lv[0].style.transform='translateX('+(-op*93)+'%)';lv[1].style.transform='translateX('+(op*93)+'%)';
+    front.style.transform='translate('+(m.W/2-m.cx)*k+'px,'+(m.H/2-m.cy)*k+'px) scale('+s+')';
+    front.style.visibility=q>.995?'hidden':'';
+    var dy=m.cy+(m.H/2-m.cy)*k; /* Horizont bleibt in der Türmitte */
+    if(ok)G.draw(.425-ease((p-.42)/.58)*.1,-.05,1.02-.36*ease(p/.62)+(m.W<700?.12:0),1-2*dy/m.H);
+    [['say1',.5,.7],['say2',.74,1.2]].forEach(function(a){var i=ease((p-a[1])/.07)*(1-ease((p-a[2]+.06)/.06));$(a[0]).style.opacity=i;$(a[0]).style.transform='translateY('+(1-i)*50+'px)'});
+    $('enter').style.opacity=1-cl(p*22);stage.style.setProperty('--d',ease((p-.4)/.12));
+  }
+  function loop(){raf=0;var t=target();p+=(t-p)*.16;if(Math.abs(t-p)<.0004)p=t;paint();if(p!==t)raf=requestAnimationFrame(loop)}
+  function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+  measure();p=target();paint();
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',function(){measure();kick()});
+  if('ResizeObserver'in window)new ResizeObserver(function(){measure();paint()}).observe(door);
+  var im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';
+  im.onload=function(){G=panoGL(cv);if(!G)return;G.tex(im);ok=true;paint();cv.classList.add('on')};
+  im.src='https://lh3.googleusercontent.com/gps-cs-s/ANWiy9REf30pUDaMm87aCpvtQFa2L-k8z7BoHBjMU2pGyy7kgXOBkbWNAB1-effJrS0Om8y16yJepE1yR7wVNHserH8hRh-u3gbRcBvMfpW2SXeRTp0jDwDdd71VlGdEEVM0nFL5u_nidg=w4096-h2048';
+})();
+
+/* ===== 360°-Rundgang (WebGL, ohne Bibliothek). Lädt die großen Bilder erst nach Klick ===== */
+(function(){
+  var $=function(i){return document.getElementById(i)},cv=$('pano'),G=null,yaw=.23,pitch=0,fov=1.25,cache={},ready=false,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0,vis=true,req=0,lastT=0;
+  function fail(){$('start360').hidden=false;$('start360').querySelector('button').hidden=true;$('start360').querySelector('small').textContent='Der Rundgang konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu.'}
+  function frame(ts){
+    var dt=Math.min(50,ts-(lastT||ts));lastT=ts;raf=0;if(!ready)return;
+    if(auto)yaw+=dt*.00004;
+    G.draw(yaw,pitch,Math.tan(fov/2)*Math.min(1,1.35*cv.clientHeight/cv.clientWidth));
+    if(auto&&vis)go();
+  }
+  function go(){if(!raf)raf=requestAnimationFrame(frame)}
+  function show(b){
+    var my=++req,src=b.dataset.src;
+    document.querySelectorAll('#spots button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    function use(tex){if(my!==req)return;G.bind(tex);yaw=+b.dataset.u;pitch=0;ready=true;cv.classList.add('on');$('cap').hidden=false;$('start360').hidden=true;go()}
+    if(cache[src])return use(cache[src]);
+    cv.classList.remove('on');
+    var im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';
+    im.onload=function(){
+      var t=G.tex(im);
+      cache[src]=t;use(t);
+    };
+    im.onerror=function(){if(my===req)fail()};im.src=src+'=w4096-h2048';
+  }
+  $('start360').querySelector('button').addEventListener('click',function(){
+    if(!G&&!(G=panoGL(cv)))return fail();
+    this.textContent='Wird geladen …';this.disabled=true;$('spots').hidden=false;show($('spots').firstElementChild);
+  });
+  $('spots').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b)});
+  var last=null;
+  cv.addEventListener('pointerdown',function(e){auto=false;last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){if(!last)return;var k=fov/cv.clientHeight;yaw-=(e.clientX-last[0])*k/6.2831853;pitch=Math.max(-1,Math.min(1,pitch+(e.clientY-last[1])*k));last=[e.clientX,e.clientY];go()});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){last=null})});
+  cv.addEventListener('keydown',function(e){var m={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!m)return;e.preventDefault();auto=false;yaw+=m[0];pitch=Math.max(-1,Math.min(1,pitch+m[1]));go()});
+  addEventListener('resize',go);
+  if('IntersectionObserver'in window)new IntersectionObserver(function(x){vis=x[x.length-1].isIntersecting;if(vis)go()}).observe(cv);
+})();
+</script>
+</body>
+</html>

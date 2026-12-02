@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Terminkalender Haarschneiderei</title>
+<meta name="theme-color" content="#202427">
+<style>
+  /* Werkzeug für den Tresen: links neue Anfragen, rechts der Tag mit einer Spalte je Stuhl */
+  :root{--iron:#202427;--green:#1d4a36;--green-hi:#2a6149;--mint:#dcebe2;--paper:#eef0ee;--white:#fdfdfc;--ink:#1c2123;--muted:#59625f;--line:#cfd4d0;--red:#b92b36;--tape:#f0c83c;--tape-soft:#fbf0c5;
+    --display:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--row:44px}
+  *{box-sizing:border-box;margin:0;padding:0} [hidden]{display:none!important}
+  body{font:16px/1.45 var(--body);background:var(--paper);color:var(--ink);padding-bottom:30px}
+  button,select,input{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid #2a50a0;outline-offset:2px}
+  h1,h2,h3{font-family:var(--display);line-height:1.15}
+  .btn{min-height:44px;padding:8px 18px;border:1.5px solid #a8b1ac;border-radius:4px;background:var(--white);font-family:var(--display);font-weight:700;cursor:pointer}
+  .btn:hover{border-color:var(--green)}
+  .go{background:var(--green);border-color:var(--green);color:#fff} .go:hover{background:var(--green-hi)}
+  .bad{color:var(--red)}
+  header{background:var(--iron);color:#fff;padding:14px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap}
+  header h1{font-size:1.3rem;letter-spacing:.02em} header a{color:#fff}
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 20px}
+  .bar h2{font-size:1.7rem;margin:0 auto 0 8px}
+  .bar small{font:400 1rem var(--body);color:var(--muted);margin-left:8px}
+  main{display:grid;grid-template-columns:300px 1fr;gap:20px;padding:0 20px;align-items:start} main>*{min-width:0}
+  .inbox h3{font-size:1.2rem;margin-bottom:10px}
+  .req{background:var(--tape-soft);border:1.5px solid var(--tape);padding:14px;margin-bottom:12px;border-radius:4px;overflow-wrap:anywhere}
+  .req b{font-family:var(--display);font-size:1.12rem;display:block} .req p{font-size:.95rem;margin-top:3px}
+  .req div{display:flex;gap:8px;margin-top:12px} .req .btn{flex:1;padding-inline:8px}
+  .req img{float:right;width:84px;height:95px;object-fit:cover;margin:0 0 8px 10px}
+  .empty{color:var(--muted);border:2px dashed var(--line);padding:18px}
+  .cal{background:var(--white);border:1px solid var(--line);display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr))}
+  .cal .hd{font-family:var(--display);font-weight:700;padding:10px;text-align:center;border-bottom:1px solid var(--line)}
+  .col{position:relative;border-left:1px solid var(--line)}
+  .slot{display:block;width:100%;height:var(--row);border:0;border-bottom:1px solid #e6e9e7;background:none;cursor:pointer}
+  .slot:hover{background:var(--mint)}
+  .tm{height:var(--row);font-size:.85rem;color:var(--muted);text-align:right;padding:2px 8px 0 0;font-variant-numeric:tabular-nums}
+  .ap{position:absolute;left:3px;right:3px;border:0;border-radius:4px;background:var(--green);color:#fff;text-align:left;padding:3px 9px;overflow:hidden;cursor:pointer;line-height:1.25;display:flex;flex-direction:column;justify-content:flex-start}
+  .ap b,.ap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ap b{font-family:var(--display)} .ap span{font-size:.82rem;color:#d5e4db}
+  .ap.neu{background:var(--tape);color:var(--ink)} .ap.neu span{color:var(--ink)}
+  .ap.web:not(.neu){background:#2a50a0} .ap.web:not(.neu) span{color:#dbe4f7}
+  .ap.in{animation:in .7s} @keyframes in{from{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}}
+  .now{position:absolute;left:0;right:0;height:2px;background:var(--red);pointer-events:none;z-index:2}
+  .closed{grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--muted)}
+  .key{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:var(--muted)} .key i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  dialog{margin:auto;border:0;border-radius:4px;padding:26px;width:min(440px,calc(100vw - 32px));color:var(--ink);background:var(--white)} dialog::backdrop{background:rgba(15,20,22,.6)}
+  dialog h3{font-size:1.4rem;margin-bottom:16px} dialog form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  dialog label{font-size:.92rem;min-width:0} dialog .w{grid-column:1/-1}
+  dialog input,dialog select{display:block;width:100%;min-height:44px;margin-top:4px;border:1.5px solid #a8b1ac;border-radius:4px;padding:6px 10px;background:#fff}
+  dialog .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px} .err{color:var(--red);grid-column:1/-1}
+  .toast{position:fixed;right:20px;bottom:20px;background:var(--iron);color:#fff;padding:16px 20px;border-left:6px solid var(--tape);max-width:calc(100vw - 40px);z-index:9}
+  @media (max-width:820px){main{grid-template-columns:1fr;padding:0 12px}.bar{padding:14px 12px}.bar h2{order:-1;width:100%;margin:0;font-size:1.4rem}.cal{grid-template-columns:44px repeat(3,minmax(0,1fr))}.ap{padding:3px 5px}.ap b{font-size:.85rem}}
+  @media (prefers-reduced-motion:reduce){.ap.in{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>Haarschneiderei: Termine</h1><span>Demo mit Beispieldaten. <a href="index.html" target="_blank">Website öffnen</a></span></header>
+<div class="bar">
+  <h2 id="title"></h2>
+  <button class="btn" id="prev" aria-label="Vorheriger Tag">‹</button><button class="btn" id="today">Heute</button><button class="btn" id="next" aria-label="Nächster Tag">›</button>
+  <button class="btn go" id="new">Termin eintragen</button>
+</div>
+<main>
+  <aside class="inbox"><h3 id="inTitle">Neue Anfragen</h3><div id="inbox" aria-live="polite"></div></aside>
+  <div>
+    <div class="cal" id="cal"></div>
+    <div class="key"><span><i style="background:var(--tape)"></i>Neue Anfrage</span><span><i style="background:#2a50a0"></i>Über die Website</span><span><i style="background:var(--green)"></i>Telefon oder Laden</span><button class="btn" id="reset" style="margin-left:auto">Beispieldaten zurücksetzen</button></div>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle"><h3 id="dTitle"></h3>
+  <form id="f">
+    <label class="w">Name<input id="fName" required></label>
+    <label>Telefon<input id="fFon" type="tel"></label>
+    <label>Für<select id="fWer"><option>Herren</option><option>Damen</option><option>Kinder</option></select></label>
+    <label class="w">Leistung<select id="fWas"></select></label>
+    <label>Uhrzeit<select id="fStart"></select></label>
+    <label>Platz<select id="fChair"></select></label>
+    <label class="w">Wunschschnitt<input id="fWunsch"></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="acts"><button class="btn go">Speichern</button><button class="btn" type="button" id="cancel">Abbrechen</button><button class="btn bad" type="button" id="del" style="margin-left:auto">Löschen</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="termine.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},ROW=44,day=HS.ymd(new Date()),edit=null,known={},tt;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function nice(s){var d=HS.parse(s);return HS.DAYS[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+  function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(function(){$('toast').hidden=true},5000)}
+  function nowMin(){var n=new Date();return n.getHours()*60+n.getMinutes()}
+
+  function draw(){
+    var all=HS.load().filter(function(t){return t.status!=='weg'}),list=all.filter(function(t){return t.date===day}),o=HS.hours(day),cal=$('cal');
+    $('title').textContent=nice(day);$('title').append(el('small','',list.length+(list.length===1?' Termin':' Termine')));
+    var reqs=all.filter(function(t){return t.status==='neu'}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.start-b.start});
+    $('inTitle').textContent='Neue Anfragen'+(reqs.length?' ('+reqs.length+')':'');
+    $('inbox').replaceChildren();
+    if(!reqs.length)$('inbox').append(el('p','empty','Keine offenen Anfragen. Neue Anfragen von der Website erscheinen hier sofort.'));
+    reqs.forEach(function(t){
+      var r=el('div','req'),a=el('div'),y=el('button','btn go','Bestätigen'),n=el('button','btn bad','Ablehnen');
+      r.append(el('b','',t.name),el('p','',nice(t.date)+' um '+HS.fmt(t.start)+' Uhr'),el('p','',t.wer+', '+t.was),el('p','',t.fon));
+      if(t.wunsch)r.append(el('p','','Wunsch: '+t.wunsch));
+      if(t.foto){var im=new Image();im.referrerPolicy='no-referrer';im.alt='Beispielfoto zum Wunschschnitt';im.src=t.foto;r.prepend(im)}
+      y.onclick=function(){HS.update(t.id,{status:'ok'});day=t.date;draw();toast('Termin mit '+t.name+' bestätigt.')};
+      n.onclick=function(){HS.update(t.id,{status:'weg'});draw();toast('Anfrage von '+t.name+' abgelehnt.')};
+      a.append(y,n);r.append(a);$('inbox').append(r);
+    });
+    cal.replaceChildren();$('new').disabled=!o;
+    if(!o){cal.append(el('p','closed','Sonntag ist geschlossen.'));return}
+    cal.append(el('div','hd'));HS.CHAIRS.forEach(function(c){cal.append(el('div','hd',c))});
+    var times=el('div');for(var m=o[0];m<o[1];m+=30)times.append(el('div','tm',HS.fmt(m)));cal.append(times);
+    HS.CHAIRS.forEach(function(c,ci){
+      var col=el('div','col');
+      for(var m=o[0];m<o[1];m+=30)(function(m){var b=el('button','slot');b.setAttribute('aria-label',c+', '+HS.fmt(m)+' Uhr, Termin eintragen');b.onclick=function(){openDlg(null,m,ci)};col.append(b)})(m);
+      list.filter(function(t){return t.chair===ci}).forEach(function(t){
+        var b=el('button','ap'+(t.status==='neu'?' neu':'')+(t.src==='Website'?' web':'')+(known.ready&&!known[t.id]?' in':''));
+        b.style.top=(t.start-o[0])/30*ROW+1+'px';b.style.height=t.dur/30*ROW-3+'px';
+        b.append(el('b','',t.name),el('span','',t.wer+', '+t.was));b.onclick=function(){openDlg(t)};col.append(b);
+      });
+      if(day===HS.ymd(new Date())&&nowMin()>=o[0]&&nowMin()<=o[1]){var n=el('div','now');n.style.top=(nowMin()-o[0])/30*ROW+'px';col.append(n)}
+      cal.append(col);
+    });
+    all.forEach(function(t){known[t.id]=1});known.ready=1;
+  }
+
+  function opts(sel,arr){sel.replaceChildren();arr.forEach(function(a){var o=el('option','',a[1]);o.value=a[0];sel.append(o)})}
+  opts($('fWas'),Object.keys(HS.DUR).map(function(k){return[k,k+' ('+HS.DUR[k]+' Min.)']}));
+  opts($('fChair'),HS.CHAIRS.map(function(c,i){return[i,c]}));
+  function openDlg(t,start,chair){
+    edit=t;var o=HS.hours(day),s=[];for(var m=o[0];m<o[1];m+=30)s.push([m,HS.fmt(m)]);opts($('fStart'),s);
+    $('dTitle').textContent=t?'Termin bearbeiten':'Termin am '+nice(day);
+    $('fName').value=t?t.name:'';$('fFon').value=t?t.fon:'';$('fWer').value=t?t.wer:'Herren';$('fWas').value=t?t.was:'Schnitt';
+    $('fStart').value=t?t.start:start;$('fChair').value=t?t.chair:chair;$('fWunsch').value=t?t.wunsch||'':'';
+    $('del').hidden=!t;$('err').hidden=true;$('dlg').showModal();
+  }
+  $('f').onsubmit=function(e){
+    e.preventDefault();
+    var v={name:$('fName').value.trim(),fon:$('fFon').value,wer:$('fWer').value,was:$('fWas').value,start:+$('fStart').value,chair:+$('fChair').value,wunsch:$('fWunsch').value};
+    v.dur=HS.DUR[v.was];
+    var msg=v.start+v.dur>HS.hours(day)[1]?'Der Termin würde erst nach Ladenschluss enden. Wähle eine frühere Uhrzeit.':HS.chair(day,v.start,v.dur,edit&&edit.id,v.chair)<0?HS.CHAIRS[v.chair]+' ist zu dieser Zeit belegt. Wähle einen anderen Platz oder eine andere Uhrzeit.':'';
+    if(msg){$('err').textContent=msg;$('err').hidden=false;return}
+    if(edit)HS.update(edit.id,v);else HS.add(Object.assign(v,{date:day,status:'ok',src:'Laden'}));
+    $('dlg').close();draw();toast('Termin gespeichert.');
+  };
+  $('cancel').onclick=function(){$('dlg').close()};
+  $('del').onclick=function(){HS.remove(edit.id);$('dlg').close();draw();toast('Termin gelöscht.')};
+  $('prev').onclick=function(){day=HS.shift(day,-1);draw()};$('next').onclick=function(){day=HS.shift(day,1);draw()};
+  $('today').onclick=function(){day=HS.ymd(new Date());draw()};
+  $('new').onclick=function(){
+    var o=HS.hours(day),from=day===HS.ymd(new Date())?Math.max(o[0],Math.ceil(nowMin()/30)*30):o[0];
+    for(var m=from;m<o[1];m+=30){var c=HS.chair(day,m,30);if(c>=0)return openDlg(null,m,c)}
+    toast('An diesem Tag ist nichts mehr frei.');
+  };
+  $('reset').onclick=function(){HS.reset();known={};draw();toast('Beispieldaten sind wieder frisch.')};
+  HS.onChange(function(){
+    var fresh=HS.load().filter(function(t){return t.status==='neu'&&!known[t.id]})[0];
+    if(fresh){day=fresh.date;toast('Neue Anfrage von '+fresh.name+': '+nice(fresh.date)+' um '+HS.fmt(fresh.start)+' Uhr')}
+    draw();
+  });
+  draw();setInterval(function(){if(!$('dlg').open)draw()},60000);
+})();
+</script>
+</body>
+</html>
