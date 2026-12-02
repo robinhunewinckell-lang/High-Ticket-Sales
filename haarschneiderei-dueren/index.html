@@ -366,6 +366,8 @@
   }
   @media (max-width:480px){.two{grid-template-columns:1fr}.tape .tick em{font-size:.82rem}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pole b::before,.night .glow{animation:none}*{transition:none!important}}
+  /* iPad hochkant: Spiegel links, Regler rechts, nichts liegt übereinander */
+  @media (min-width:620px) and (max-width:860px){.plan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}.mirbox{display:block;position:sticky;top:84px;max-width:none}.mirror{position:relative;top:auto;max-width:none}.mirror .glass{aspect-ratio:.88}.turns{margin-top:16px}.credit{margin-top:10px}.plan #ctrl{padding:22px}}
 </style>
 </head>
 <body>
